@@ -3,69 +3,204 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Julius Bartels – KI-Telefonassistenz für Restaurants</title>
-<meta name="description" content="KI-Telefonassistenz für Restaurants: nimmt Anrufe an, beantwortet Fragen und reserviert Tische.">
+<title>Isar Agents – KI-Telefonassistenz aus München</title>
+<meta name="description" content="Isar Agents aus München: Ein KI-Telefonassistent geht ran, wenn Ihr Team keine Hand frei hat. Er nimmt Reservierungen an, beantwortet Fragen und gibt alles andere an Sie weiter.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f5c8a'/%3E%3Cpath d='M6 20c4-6 8 6 12 0s6-4 8-2' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
-  :root { --text: #1a1a1a; --muted: #555; --line: #e5e5e5; --accent: #1f4fd1; --bg: #fff; }
+  :root {
+    --bg: #f7f9fb; --surface: #ffffff; --text: #14212b; --muted: #50606c; --line: #dde5ec;
+    --accent: #0f5c8a; --accent-soft: #e4f0f7; --accent-text: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f171d; --surface: #16222b; --text: #e8eef2; --muted: #a3b2bd; --line: #26353f;
+      --accent: #5fb3e0; --accent-soft: #1b3442; --accent-text: #0f171d;
+    }
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
-  main { max-width: 720px; margin: 0 auto; padding: 48px 16px; }
-  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 12px; }
-  h2 { font-size: 1.25rem; margin: 40px 0 8px; }
-  h3 { font-size: 1rem; margin: 24px 0 4px; }
-  p, li { color: var(--muted); }
-  ul { padding-left: 20px; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; font-size: 17px; }
   a { color: var(--accent); }
-  section { border-top: 1px solid var(--line); margin-top: 40px; }
-  footer { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; font-size: 0.9rem; color: var(--muted); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
+  .logo svg { width: 28px; height: 28px; flex: none; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 0.95rem; }
+  nav a:hover { color: var(--text); }
+  @media (max-width: 640px) { nav a:not(.btn) { display: none; } }
+
+  .btn { display: inline-block; background: var(--accent); color: var(--accent-text); text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 10px; }
+  nav .btn { padding: 8px 16px; font-size: 0.95rem; color: var(--accent-text); }
+  .btn:hover { filter: brightness(1.08); }
+  .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+
+  .hero { padding-top: 88px; padding-bottom: 64px; }
+  .eyebrow { display: inline-block; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 0.85rem; padding: 4px 12px; border-radius: 999px; margin-bottom: 20px; }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 20px; max-width: 16ch; }
+  .lead { font-size: 1.2rem; color: var(--muted); max-width: 52ch; margin: 0 0 32px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.01em; line-height: 1.2; margin: 0 0 12px; }
+  .sub { color: var(--muted); max-width: 60ch; margin: 0 0 36px; }
+
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+  .num { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; margin-bottom: 12px; }
+
+  .check { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .check li { padding-left: 30px; position: relative; color: var(--muted); }
+  .check li strong { color: var(--text); }
+  .check li::before { content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--accent-soft); }
+  .check li::after { content: ""; position: absolute; left: 6px; top: 8px; width: 5px; height: 9px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+  .pilot { background: var(--accent-soft); border-radius: 18px; padding: 40px; }
+  .pilot p { color: var(--text); max-width: 56ch; }
+
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+
+  .legal h2 { font-size: 1.3rem; }
+  .legal h3 { font-size: 1rem; margin: 24px 0 4px; }
+  .legal p { color: var(--muted); font-size: 0.95rem; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 0.9rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer a { color: var(--muted); margin-left: 16px; }
 </style>
 </head>
 <body>
-<main>
-  <h1>KI-Telefonassistenz für Restaurants</h1>
-  <p>Wenn im Service niemand ans Telefon kommt, geht unsere KI ran. Sie sagt, dass sie eine KI ist, beantwortet Fragen zu Öffnungszeiten und Anfahrt und reserviert Tische direkt im Buchungssystem des Restaurants.</p>
 
-  <h2>Was die Assistenz macht</h2>
-  <ul>
-    <li>Tische reservieren, ändern und absagen</li>
-    <li>Öffnungszeiten und Anfahrt erklären</li>
-    <li>Rückrufwünsche ans Team weitergeben</li>
-    <li>Deutsch und Englisch</li>
-  </ul>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Isar Agents Startseite">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor" style="color:var(--accent)"/><path d="M6 20c4-6 8 6 12 0s6-4 8-2" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      Isar Agents
+    </a>
+    <nav>
+      <a href="#so-gehts">So geht's</a>
+      <a href="#pilot">Pilot</a>
+      <a href="#fragen">Fragen</a>
+      <a class="btn" href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
 
-  <h2>So läuft es ab</h2>
-  <p>Wir richten für Ihr Restaurant eine kostenlose Demo ein, in der Sie mit Ihrer eigenen Assistenz sprechen. Danach testen Sie sie ein paar Wochen im echten Betrieb. Ihre Telefonnummer bleibt dabei gleich.</p>
+<main id="top">
+  <div class="wrap hero">
+    <span class="eyebrow">KI-Telefonassistenz aus München</span>
+    <h1>Kein Anruf geht mehr verloren.</h1>
+    <p class="lead">Wenn Ihr Team gerade keine Hand frei hat, geht unser Assistent ans Telefon. Er nimmt Reservierungen an, beantwortet einfache Fragen und gibt alles andere an Sie weiter. Ihre Nummer bleibt, und Ihre Gäste bekommen immer eine Antwort.</p>
+    <div class="actions">
+      <a class="btn" href="#kontakt">Kostenlos testen</a>
+      <a class="btn ghost" href="#so-gehts">So funktioniert es</a>
+    </div>
+  </div>
 
-  <h2>Kontakt</h2>
-  <p>Julius Bartels<br>E-Mail: <a href="mailto:juliusbartels@outlook.com">juliusbartels@outlook.com</a></p>
-
-  <section id="impressum">
-    <h2>Impressum</h2>
-    <p>Angaben gemäß § 5 DDG</p>
-    <p>Julius Bartels<br>Romanstraße 32<br>80639 München</p>
-    <p>E-Mail: juliusbartels@outlook.com</p>
+  <section id="so-gehts">
+    <div class="wrap">
+      <h2>So funktioniert es</h2>
+      <p class="sub">Sie müssen nichts installieren und nichts einrichten. Das übernehmen wir.</p>
+      <div class="grid">
+        <div class="card"><span class="num">1</span><h3>Wir lernen Ihren Betrieb kennen</h3><p>Öffnungszeiten, Regeln für Reservierungen, häufige Fragen. Ein kurzes Gespräch reicht.</p></div>
+        <div class="card"><span class="num">2</span><h3>Wir richten den Assistenten ein</h3><p>Er spricht wie Ihr Team, kennt Ihre Zeiten und trägt Reservierungen in Ihr System ein oder schickt sie Ihnen per Mail oder SMS.</p></div>
+        <div class="card"><span class="num">3</span><h3>Er geht ran, wenn Sie nicht können</h3><p>Über eine Rufumleitung, zum Beispiel wenn nach 20 Sekunden niemand abnimmt. Gehen Sie selbst ran, merkt keiner etwas.</p></div>
+      </div>
+    </div>
   </section>
 
-  <section id="datenschutz">
-    <h2>Datenschutz</h2>
-    <h3>Verantwortlicher</h3>
-    <p>Julius Bartels, Anschrift siehe Impressum, E-Mail: <a href="mailto:juliusbartels@outlook.com">juliusbartels@outlook.com</a></p>
+  <section>
+    <div class="wrap">
+      <h2>Was der Assistent übernimmt</h2>
+      <p class="sub">Die Standardanrufe, die im Alltag am meisten Zeit kosten. Alles Besondere bleibt bei Ihnen.</p>
+      <ul class="check">
+        <li><strong>Reservierungen</strong> annehmen, ändern und absagen</li>
+        <li><strong>Öffnungszeiten und Anfahrt</strong> erklären</li>
+        <li><strong>Häufige Fragen</strong>, die Sie vorgeben, etwa zu Hunden oder Kinderwagen</li>
+        <li><strong>Rückrufwünsche</strong> aufnehmen und an Sie weitergeben</li>
+        <li><strong>Deutsch und Englisch</strong>, je nachdem, wie der Anrufer spricht</li>
+        <li><strong>Ehrlich:</strong> Er sagt am Anfang, dass er eine KI ist</li>
+      </ul>
+    </div>
+  </section>
 
-    <h3>Hosting</h3>
-    <p>Diese Website liegt bei GitHub Pages, einem Dienst der GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten, vor allem Ihre IP-Adresse, Datum und Uhrzeit des Abrufs und Angaben zu Ihrem Browser. Das ist nötig, um die Seite auszuliefern und sicher zu betreiben. Rechtsgrundlage ist unser berechtigtes Interesse an einer funktionierenden Website (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übertragen werden. GitHub gehört zu Microsoft und ist nach dem EU-US Data Privacy Framework zertifiziert. Mehr dazu in der Datenschutzerklärung von GitHub: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">docs.github.com</a>.</p>
+  <section id="pilot">
+    <div class="wrap">
+      <div class="pilot">
+        <h2>4 Wochen kostenlos testen</h2>
+        <p>Wir starten gerade mit den ersten Betrieben in München. Im Pilot richten wir alles für Sie ein, und Sie testen den Assistenten 4 Wochen im echten Betrieb. Danach entscheiden Sie, ob Sie weitermachen. Es gibt keine Mindestlaufzeit.</p>
+        <p>Vorher zeigen wir Ihnen gern eine Demo, in der Sie mit Ihrem eigenen Assistenten sprechen.</p>
+        <div class="actions"><a class="btn" href="#kontakt">Pilot anfragen</a></div>
+      </div>
+    </div>
+  </section>
 
-    <h3>Keine Cookies, kein Tracking</h3>
-    <p>Diese Website setzt keine Cookies, nutzt keine Analyse- oder Werbedienste und lädt keine Inhalte von anderen Anbietern nach.</p>
+  <section id="fragen">
+    <div class="wrap">
+      <h2>Häufige Fragen</h2>
+      <details><summary>Merken meine Gäste, dass sie mit einer KI sprechen?</summary><p>Ja, und das ist gewollt. Der Assistent sagt es gleich zu Beginn. Danach führt er ein normales Gespräch, in kurzen Sätzen und ohne Warteschleife.</p></details>
+      <details><summary>Muss ich meine Telefonnummer ändern?</summary><p>Nein. Ihre Nummer bleibt. Sie stellen nur eine Rufumleitung ein, zum Beispiel "bei Nichtmelden nach 20 Sekunden" oder "bei besetzt". Wir zeigen Ihnen, wie das geht.</p></details>
+      <details><summary>Was passiert bei Fragen, die der Assistent nicht beantworten kann?</summary><p>Er sagt das ehrlich und nimmt einen Rückrufwunsch mit Name und Nummer auf, oder er verbindet direkt mit Ihnen. Zu Allergien gibt er nie Auskunft, das bleibt bei Ihrem Team.</p></details>
+      <details><summary>Werden die Gespräche aufgezeichnet?</summary><p>Nein, es gibt keine Tonaufnahme. Welche Daten zur Reservierung gespeichert werden und wie lange, regeln wir mit Ihnen vorab in einem Vertrag zur Auftragsverarbeitung.</p></details>
+      <details><summary>Was kostet das nach dem Pilot?</summary><p>Einen festen Monatsbetrag, abhängig von der Größe Ihres Betriebs und davon, ob wir ein Buchungssystem anbinden. Monatlich kündbar. Wir besprechen das vor dem Pilot, ohne Überraschungen.</p></details>
+    </div>
+  </section>
 
-    <h3>Kontakt per E-Mail</h3>
-    <p>Wenn Sie uns eine E-Mail schreiben, verarbeiten wir Ihre Angaben, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b und f DSGVO). Wir löschen die Daten, wenn sie dafür nicht mehr gebraucht werden und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+  <section id="kontakt">
+    <div class="wrap">
+      <h2>Kontakt</h2>
+      <p class="sub">Schreiben Sie uns kurz, wie Ihr Betrieb heißt und wann wir Sie am besten erreichen. Wir melden uns innerhalb von einem Werktag.</p>
+      <div class="actions"><a class="btn" href="mailto:juliusbartels@outlook.com?subject=Anfrage%20Isar%20Agents">juliusbartels@outlook.com</a></div>
+      <p style="color:var(--muted);margin-top:20px">Julius Bartels, München</p>
+    </div>
+  </section>
 
-    <h3>Ihre Rechte</h3>
-    <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Schreiben Sie dazu einfach eine E-Mail. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Bayerischen Landesamt für Datenschutzaufsicht.</p>
+  <section id="impressum" class="legal">
+    <div class="wrap">
+      <h2>Impressum</h2>
+      <p>Angaben gemäß § 5 DDG</p>
+      <p>Julius Bartels, Isar Agents<br>Romanstraße 32<br>80639 München</p>
+      <p>E-Mail: juliusbartels@outlook.com</p>
+    </div>
+  </section>
 
-    <p>Stand: November 2026</p>
+  <section id="datenschutz" class="legal">
+    <div class="wrap">
+      <h2>Datenschutz</h2>
+      <h3>Verantwortlicher</h3>
+      <p>Julius Bartels, Anschrift siehe Impressum, E-Mail: <a href="mailto:juliusbartels@outlook.com">juliusbartels@outlook.com</a></p>
+
+      <h3>Hosting</h3>
+      <p>Diese Website liegt bei GitHub Pages, einem Dienst der GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten, vor allem Ihre IP-Adresse, Datum und Uhrzeit des Abrufs und Angaben zu Ihrem Browser. Das ist nötig, um die Seite auszuliefern und sicher zu betreiben. Rechtsgrundlage ist unser berechtigtes Interesse an einer funktionierenden Website (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übertragen werden. GitHub gehört zu Microsoft und ist nach dem EU-US Data Privacy Framework zertifiziert. Mehr dazu in der Datenschutzerklärung von GitHub: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">docs.github.com</a>.</p>
+
+      <h3>Domain</h3>
+      <p>Die Domain isaragents.de ist bei der INWX GmbH in Berlin registriert, die auch die Namensauflösung (DNS) übernimmt. Dabei werden keine Daten über Sie gespeichert, die über den technischen Abruf hinausgehen.</p>
+
+      <h3>Keine Cookies, kein Tracking</h3>
+      <p>Diese Website setzt keine Cookies, nutzt keine Analyse- oder Werbedienste und lädt keine Schriften oder Inhalte von anderen Anbietern nach.</p>
+
+      <h3>Kontakt per E-Mail</h3>
+      <p>Wenn Sie uns eine E-Mail schreiben, verarbeiten wir Ihre Angaben, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b und f DSGVO). Wir löschen die Daten, wenn sie dafür nicht mehr gebraucht werden und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+
+      <h3>Ihre Rechte</h3>
+      <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Schreiben Sie dazu einfach eine E-Mail. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Bayerischen Landesamt für Datenschutzaufsicht.</p>
+
+      <p>Stand: November 2026</p>
+    </div>
   </section>
 </main>
-<footer>© 2026 Julius Bartels</footer>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Isar Agents, München</span>
+    <span><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></span>
+  </div>
+</footer>
+
 </body>
 </html>
