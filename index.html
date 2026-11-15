@@ -2,161 +2,486 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Isar Agents – KI-Telefonassistenz aus München</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Isar Agents: KI-Telefonassistenz aus München</title>
 <meta name="description" content="Isar Agents aus München: Ein KI-Telefonassistent geht ran, wenn Ihr Team keine Hand frei hat. Er nimmt Reservierungen an, beantwortet Fragen und gibt alles andere an Sie weiter.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f5c8a'/%3E%3Cpath d='M6 20c4-6 8 6 12 0s6-4 8-2' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0B1B3A">
+<link rel="canonical" href="https://isaragents.de/">
+<meta property="og:title" content="Isar Agents: KI-Telefonassistenz aus München">
+<meta property="og:description" content="Kein Anruf geht mehr verloren. Unser Assistent geht ran, wenn Ihr Team keine Hand frei hat.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B1B3A'/%3E%3Cpath d='M6 20c4-6 8 6 12 0s6-4 8-2' stroke='%23FFC533' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
+  /* ---------- Farben: zwei ruhige (Navy, Rot), eine laute (Safrangelb) ---------- */
   :root {
-    --bg: #f7f9fb; --surface: #ffffff; --text: #14212b; --muted: #50606c; --line: #dde5ec;
-    --accent: #0f5c8a; --accent-soft: #e4f0f7; --accent-text: #ffffff;
+    --navy-950: #050D1C;
+    --navy-900: #071226;
+    --navy-800: #0B1B3A;
+    --navy-700: #12284F;
+    --navy-600: #1C3769;
+    --red: #C1283D;
+    --red-deep: #9C1B2F;
+    --sun: #FFC533;
+    --sun-deep: #F2B01E;
+    --cream: #F6F2EA;
+
+    --bg: #F6F2EA;
+    --surface: #FFFDF9;
+    --ink: #0B1B3A;
+    --muted: #59637A;
+    --line: #E3DCCE;
+    --accent: var(--red);
+    --shadow: 0 1px 2px rgba(11,27,58,.05), 0 12px 32px -12px rgba(11,27,58,.18);
+
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --serif: ui-serif, "New York", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --ease: cubic-bezier(.2,.8,.2,1);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0f171d; --surface: #16222b; --text: #e8eef2; --muted: #a3b2bd; --line: #26353f;
-      --accent: #5fb3e0; --accent-soft: #1b3442; --accent-text: #0f171d;
+      --bg: #050D1C;
+      --surface: #0C1932;
+      --ink: #F3EEE4;
+      --muted: #A2ADC4;
+      --line: #1B2B4D;
+      --accent: var(--sun);
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px -16px rgba(0,0,0,.6);
     }
   }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; font-size: 17px; }
-  a { color: var(--accent); }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 
-  header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
-  .logo svg { width: 28px; height: 28px; flex: none; }
-  nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 0.95rem; }
-  nav a:hover { color: var(--text); }
-  @media (max-width: 640px) { nav a:not(.btn) { display: none; } }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--bg); line-height: 1.6; font-size: 17px; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  h1, h2, h3, p { margin: 0; }
+  ::selection { background: var(--sun); color: var(--navy-800); }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  section[id], div[id] { scroll-margin-top: 96px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-  .btn { display: inline-block; background: var(--accent); color: var(--accent-text); text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 10px; }
-  nav .btn { padding: 8px 16px; font-size: 0.95rem; color: var(--accent-text); }
-  .btn:hover { filter: brightness(1.08); }
-  .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  /* ---------- Kopfleiste ---------- */
+  .top { position: fixed; z-index: 50; top: 12px; left: 0; right: 0; padding: 0 12px; pointer-events: none; }
+  .top-in { pointer-events: auto; max-width: 1096px; margin: 0 auto; height: 58px; padding: 0 8px 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-radius: 999px; background: rgba(11,27,58,.72); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); border: 1px solid rgba(255,255,255,.1); color: #fff; transition: background .4s var(--ease), box-shadow .4s var(--ease); }
+  .top.stuck .top-in { background: rgba(9,22,48,.9); box-shadow: 0 14px 40px -14px rgba(5,13,28,.6); }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+  .logo svg { width: 30px; height: 30px; flex: none; }
+  .top nav { display: flex; align-items: center; gap: 4px; }
+  .top nav a.link { color: rgba(255,255,255,.72); text-decoration: none; font-size: .94rem; padding: 8px 14px; border-radius: 999px; transition: color .2s, background .2s; }
+  .top nav a.link:hover { color: #fff; background: rgba(255,255,255,.08); }
+  @media (max-width: 760px) { .top nav a.link { display: none; } }
 
-  .hero { padding-top: 88px; padding-bottom: 64px; }
-  .eyebrow { display: inline-block; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 0.85rem; padding: 4px 12px; border-radius: 999px; margin-bottom: 20px; }
-  h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 20px; max-width: 16ch; }
-  .lead { font-size: 1.2rem; color: var(--muted); max-width: 52ch; margin: 0 0 32px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  /* ---------- Knöpfe ---------- */
+  .btn { --bg-btn: var(--sun); position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 999px; background: var(--bg-btn); color: var(--navy-800); font-weight: 700; font-size: 1.02rem; letter-spacing: -.005em; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(120,70,0,.18), 0 10px 28px -10px rgba(255,197,51,.65); transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .2s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .btn svg { width: 18px; height: 18px; transition: transform .3s var(--ease); }
+  .btn:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(120,70,0,.18), 0 18px 36px -12px rgba(255,197,51,.75); }
+  .btn:hover svg { transform: translateX(4px); }
+  .btn:active { transform: translateY(0) scale(.97); transition-duration: .08s; }
+  .btn.small { min-height: 42px; padding: 0 18px; font-size: .94rem; }
+  .btn.ghost { background: rgba(255,255,255,.06); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+  .btn.ghost:hover { background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); }
 
-  section { padding: 64px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.01em; line-height: 1.2; margin: 0 0 12px; }
-  .sub { color: var(--muted); max-width: 60ch; margin: 0 0 36px; }
+  /* ---------- Kopfbereich ---------- */
+  .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--navy-800); color: #fff; border-radius: 0 0 36px 36px; padding: 132px 0 72px; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background:
+      radial-gradient(60% 55% at 85% 60%, rgba(193,40,61,.55), transparent 70%),
+      radial-gradient(45% 40% at 10% 0%, rgba(28,55,105,.9), transparent 70%),
+      linear-gradient(180deg, var(--navy-800), var(--navy-900)); }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5; mix-blend-mode: overlay; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .rivers { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; z-index: -1; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); }
+  .rivers svg { position: absolute; left: 0; bottom: 0; width: 4800px; height: 220px; animation: drift 70s linear infinite; }
+  .rivers svg + svg { animation-duration: 110s; opacity: .6; }
+  @keyframes drift { to { transform: translateX(-2400px); } }
 
-  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
-  .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
-  .card p { margin: 0; color: var(--muted); font-size: 0.97rem; }
-  .num { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; margin-bottom: 12px; }
+  .hero-grid { display: grid; gap: 56px; align-items: center; }
+  @media (min-width: 980px) { .hero { padding: 168px 0 110px; } .hero-grid { grid-template-columns: 1.15fr .85fr; gap: 40px; } }
 
-  .check { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-  .check li { padding-left: 30px; position: relative; color: var(--muted); }
-  .check li strong { color: var(--text); }
-  .check li::before { content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--accent-soft); }
-  .check li::after { content: ""; position: absolute; left: 6px; top: 8px; width: 5px; height: 9px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: .86rem; font-weight: 600; letter-spacing: .02em; color: rgba(255,255,255,.82); padding: 7px 14px 7px 12px; border-radius: 999px; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+  .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 0 rgba(255,197,51,.6); animation: ping 2.4s infinite; }
+  @keyframes ping { 70%, 100% { box-shadow: 0 0 0 9px rgba(255,197,51,0); } }
 
-  .pilot { background: var(--accent-soft); border-radius: 18px; padding: 40px; }
-  .pilot p { color: var(--text); max-width: 56ch; }
+  h1 { margin: 22px 0 22px; font-size: clamp(2.7rem, 11vw, 5.4rem); line-height: .98; letter-spacing: -.04em; font-weight: 800; text-wrap: balance; }
+  h1 em { position: relative; display: inline-block; font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: -.02em; padding-right: .04em; }
+  h1 em svg { position: absolute; left: -2%; bottom: -.16em; width: 104%; height: .32em; overflow: visible; }
+  h1 em path { fill: none; stroke: var(--sun); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .lead { font-size: clamp(1.08rem, 2.6vw, 1.28rem); line-height: 1.55; color: rgba(255,255,255,.78); max-width: 34em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 0; margin: 30px 0 0; font-size: .94rem; color: rgba(255,255,255,.75); }
+  .chips li { display: flex; align-items: center; gap: 8px; }
+  .chips svg { width: 16px; height: 16px; color: var(--sun); flex: none; }
+  @media (max-width: 520px) { .actions .btn { flex: 1 1 100%; } }
 
-  details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-bottom: 10px; }
-  summary { cursor: pointer; font-weight: 600; }
-  details p { color: var(--muted); margin: 10px 0 0; }
+  /* Auftritt beim Laden */
+  .js .rise { opacity: 0; transform: translateY(26px); animation: rise .9s var(--ease) forwards; animation-delay: calc(var(--i, 0) * 90ms + 80ms); }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .js h1 em path { stroke-dashoffset: 1; animation: draw .9s .75s var(--ease) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
 
-  .legal h2 { font-size: 1.3rem; }
-  .legal h3 { font-size: 1rem; margin: 24px 0 4px; }
-  .legal p { color: var(--muted); font-size: 0.95rem; }
+  /* ---------- Handy mit Beispiel-Gespräch ---------- */
+  .stage { position: relative; display: grid; justify-items: center; }
+  .stage::before { content: ""; position: absolute; width: 120%; aspect-ratio: 1; top: 50%; left: 50%; transform: translate(-50%,-50%); background: radial-gradient(closest-side, rgba(255,197,51,.16), transparent 70%); pointer-events: none; }
+  .phone { position: relative; width: min(340px, 100%); height: 590px; padding: 10px; border-radius: 46px; background: linear-gradient(160deg, #24365f, #0a1530 40%, #060d1e); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 50px 80px -30px rgba(0,0,0,.7), 0 30px 60px -40px rgba(193,40,61,.8); transform: rotate(1.5deg); transition: transform .8s var(--ease); }
+  @media (hover: hover) { .phone:hover { transform: rotate(0deg) translateY(-6px); } }
+  .screen { position: relative; height: 100%; border-radius: 37px; overflow: hidden; background: linear-gradient(180deg, #0d1f44, #081431); display: flex; flex-direction: column; padding: 16px 14px 14px; }
+  .screen::before { content: ""; position: absolute; top: 9px; left: 50%; width: 84px; height: 24px; margin-left: -42px; border-radius: 999px; background: #040a17; }
+  .call-top { display: flex; justify-content: space-between; align-items: center; font-size: .76rem; font-weight: 600; color: rgba(255,255,255,.7); padding: 0 6px; height: 24px; }
+  .live { display: inline-flex; align-items: center; gap: 6px; }
+  .live i { width: 7px; height: 7px; border-radius: 50%; background: #ff5a6e; animation: blink 1.4s infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
+  .timer { font-variant-numeric: tabular-nums; }
+  .caller { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 0 4px; }
+  .avatar { flex: none; width: 44px; height: 44px; border-radius: 14px; background: var(--sun); display: grid; place-items: center; box-shadow: 0 8px 20px -8px rgba(255,197,51,.8); }
+  .avatar svg { width: 26px; height: 26px; }
+  .caller strong { display: block; font-size: 1rem; letter-spacing: -.01em; line-height: 1.25; }
+  .caller span { display: block; font-size: .8rem; color: rgba(255,255,255,.6); }
+  .wave { display: flex; align-items: center; justify-content: center; gap: 3px; height: 44px; margin: 14px 0 6px; color: rgba(255,255,255,.25); transition: color .4s; }
+  .wave b { width: 3px; height: 100%; border-radius: 3px; background: currentColor; transform: scaleY(.08); transition: transform .4s var(--ease); }
+  .wave.bot { color: var(--sun); }
+  .wave.guest { color: #fff; }
+  .wave.bot b, .wave.guest b { animation: talk 1s ease-in-out infinite; animation-delay: calc(var(--n) * -137ms); animation-duration: calc(700ms + var(--n) * 23ms); }
+  @keyframes talk { 0%, 100% { transform: scaleY(.12); } 50% { transform: scaleY(var(--h, .8)); } }
+  .chat { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%); mask-image: linear-gradient(180deg, transparent, #000 22%); }
+  .msg { flex: none; max-width: 88%; padding: 9px 13px 10px; border-radius: 17px; font-size: .9rem; line-height: 1.4; animation: pop .45s var(--ease) both; }
+  .msg small { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .6; margin-bottom: 2px; }
+  .msg.bot { align-self: flex-start; background: rgba(255,255,255,.09); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); border-bottom-left-radius: 6px; transform-origin: 0 100%; }
+  .msg.bot small { color: var(--sun); opacity: 1; }
+  .msg.guest { align-self: flex-end; background: var(--cream); color: var(--navy-800); border-bottom-right-radius: 6px; transform-origin: 100% 100%; }
+  .msg .w { opacity: 0; animation: fade .3s forwards; }
+  @keyframes fade { to { opacity: 1; } }
+  @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.92); } }
+  .booked { flex: none; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: var(--sun); color: var(--navy-800); animation: pop .6s var(--ease) both; box-shadow: 0 14px 30px -14px rgba(255,197,51,.9); }
+  .booked .tick { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--navy-800); display: grid; place-items: center; }
+  .booked .tick svg { width: 18px; height: 18px; }
+  .booked .tick path { fill: none; stroke: var(--sun); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .5s .3s var(--ease) forwards; }
+  .booked strong { display: block; font-size: .92rem; line-height: 1.2; }
+  .booked span { font-size: .82rem; opacity: .8; }
+  .replay { margin-top: 18px; display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; color: rgba(255,255,255,.6); font: inherit; font-size: .88rem; cursor: pointer; padding: 8px 12px; border-radius: 999px; transition: color .2s, background .2s; }
+  .replay:hover { color: #fff; background: rgba(255,255,255,.08); }
+  .replay svg { width: 15px; height: 15px; }
+  .replay:active svg { transform: rotate(-90deg); transition: transform .2s; }
+  @media (max-width: 979px) { .phone { height: 560px; transform: none; } }
 
-  footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 0.9rem; }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-  footer a { color: var(--muted); margin-left: 16px; }
+  /* ---------- Abschnitte allgemein ---------- */
+  .sec { padding: 88px 0; }
+  @media (min-width: 980px) { .sec { padding: 128px 0; } }
+  .kicker { display: inline-flex; align-items: center; gap: 10px; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+  .kicker::before { content: ""; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
+  h2 { font-size: clamp(2rem, 6.4vw, 3.3rem); line-height: 1.04; letter-spacing: -.035em; font-weight: 800; text-wrap: balance; }
+  h2 em { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: -.02em; }
+  .sub { color: var(--muted); font-size: 1.1rem; max-width: 34em; margin-top: 18px; }
+
+  .js [data-r] { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
+  .js [data-r].in { opacity: 1; transform: none; }
+
+  /* ---------- Zahlen auf einen Blick ---------- */
+  .facts { display: grid; grid-template-columns: 1fr 1fr; margin-top: -1px; border-bottom: 1px solid var(--line); }
+  .fact { padding: 34px 6px 30px; border-top: 1px solid var(--line); }
+  .fact:nth-child(odd) { padding-right: 18px; }
+  .fact:nth-child(even) { padding-left: 18px; border-left: 1px solid var(--line); }
+  .fact b { display: block; font-family: var(--serif); font-weight: 500; font-size: clamp(3.4rem, 13vw, 5.4rem); line-height: .9; letter-spacing: -.04em; color: var(--accent); }
+  .fact strong { display: block; margin-top: 14px; font-size: 1.02rem; letter-spacing: -.01em; }
+  .fact span { display: block; color: var(--muted); font-size: .94rem; line-height: 1.45; margin-top: 2px; }
+  @media (min-width: 860px) {
+    .facts { grid-template-columns: repeat(4, 1fr); }
+    .fact, .fact:nth-child(odd), .fact:nth-child(even) { padding: 44px 26px 40px; border-left: 1px solid var(--line); }
+    .fact:first-child { border-left: 0; padding-left: 0; }
+  }
+
+  /* ---------- Großer Satz, der sich beim Scrollen füllt ---------- */
+  .story { font-size: clamp(1.75rem, 6.2vw, 3.5rem); line-height: 1.14; letter-spacing: -.035em; font-weight: 800; max-width: 19em; text-wrap: pretty; word-spacing: .06em; }
+  .story .w { transition: opacity .25s linear; }
+  .story .hl { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: -.02em; color: var(--accent); }
+
+  /* ---------- Leistungen ---------- */
+  .feat { display: grid; gap: 14px; margin-top: 48px; }
+  @media (min-width: 640px) { .feat { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 980px) { .feat { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+  .card { position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 26px 24px 28px; box-shadow: var(--shadow); transition: transform .5s var(--ease), border-color .3s; }
+  .card::before { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .4s; pointer-events: none; background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--sun) 26%, transparent), transparent 70%); }
+  @media (hover: hover) { .card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--sun) 60%, var(--line)); } .card:hover::before { opacity: 1; } .card:hover .ico { background: var(--sun); color: var(--navy-800); transform: rotate(-6deg) scale(1.06); } }
+  .ico { position: relative; width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; background: var(--navy-800); color: var(--sun); margin-bottom: 20px; transition: background .35s, color .35s, transform .5s var(--ease); }
+  .ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { position: relative; font-size: 1.16rem; letter-spacing: -.02em; line-height: 1.25; }
+  .card p { position: relative; color: var(--muted); font-size: .98rem; line-height: 1.5; margin-top: 6px; }
+  @media (max-width: 639px) {
+    .card { display: grid; grid-template-columns: 48px 1fr; column-gap: 16px; align-items: start; padding: 20px 18px; border-radius: 20px; }
+    .card .ico { grid-row: 1 / span 2; margin: 2px 0 0; }
+    .card h3 { align-self: end; }
+  }
+  .rest { margin-top: 18px; display: grid; gap: 18px; align-items: center; background: var(--navy-800); color: #fff; border-radius: 24px; padding: 28px 24px; }
+  .rest h3 { font-size: 1.3rem; letter-spacing: -.02em; line-height: 1.2; }
+  .rest p { color: rgba(255,255,255,.72); margin-top: 6px; max-width: 40em; }
+  .rest .ico { margin: 0; background: var(--red); color: #fff; }
+  @media (min-width: 760px) { .rest { grid-template-columns: auto 1fr; padding: 32px 34px; gap: 24px; } }
+
+  /* ---------- Ablauf ---------- */
+  .flow { display: grid; gap: 48px; }
+  @media (min-width: 980px) { .flow { grid-template-columns: .9fr 1.1fr; gap: 72px; } .flow-head { position: sticky; top: 130px; align-self: start; } }
+  .steps { position: relative; list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .steps::before, .steps::after { content: ""; position: absolute; left: 23px; top: 24px; bottom: 60px; width: 2px; border-radius: 2px; background: var(--line); }
+  .steps::after { background: var(--sun); transform-origin: top; transform: scaleY(var(--p, 0)); transition: transform .2s linear; }
+  .step { position: relative; padding: 0 0 44px 76px; counter-increment: s; }
+  .step:last-child { padding-bottom: 0; }
+  .step::before { content: counter(s); position: absolute; z-index: 1; left: 0; top: 0; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 1.3rem; font-weight: 500; background: var(--bg); color: var(--muted); box-shadow: inset 0 0 0 2px var(--line); transition: background .5s var(--ease), color .5s, box-shadow .5s, transform .5s var(--ease); }
+  .step.on::before { background: var(--sun); color: var(--navy-800); box-shadow: 0 10px 24px -10px rgba(255,197,51,.9); transform: scale(1.08); }
+  .step h3 { font-size: 1.35rem; letter-spacing: -.025em; line-height: 1.2; padding-top: 9px; }
+  .step p { color: var(--muted); margin-top: 8px; max-width: 32em; }
+  .js .step h3, .js .step p { opacity: .35; transition: opacity .6s; }
+  .js .step.on h3, .js .step.on p { opacity: 1; }
+
+  /* ---------- Pilot ---------- */
+  .pilot { position: relative; isolation: isolate; overflow: hidden; background: var(--red); color: #fff; border-radius: 32px; padding: 48px 26px; }
+  .pilot::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 90% at 100% 0%, rgba(255,255,255,.16), transparent 60%), radial-gradient(60% 80% at 0% 100%, var(--red-deep), transparent 70%); }
+  .pilot .big { position: absolute; z-index: -1; right: -.04em; bottom: -.3em; font-family: var(--serif); font-style: italic; font-size: clamp(13rem, 42vw, 26rem); line-height: 1; color: rgba(255,255,255,.09); pointer-events: none; user-select: none; }
+  .pilot .kicker { color: var(--sun); }
+  .pilot p { color: rgba(255,255,255,.86); max-width: 34em; margin-top: 18px; font-size: 1.08rem; }
+  .pilot .actions { margin-top: 30px; }
+  .pilot .btn { box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(120,70,0,.18), 0 14px 30px -12px rgba(60,0,10,.7); }
+  .terms { list-style: none; padding: 0; margin: 34px 0 0; display: grid; gap: 10px; font-weight: 600; }
+  .terms li { display: flex; align-items: center; gap: 10px; }
+  .terms svg { width: 20px; height: 20px; color: var(--sun); flex: none; }
+  @media (min-width: 860px) { .pilot { padding: 76px 72px; } .terms { grid-template-columns: repeat(3, auto); justify-content: start; gap: 32px; } }
+
+  /* ---------- Fragen ---------- */
+  .faq { display: grid; gap: 40px; }
+  @media (min-width: 980px) { .faq { grid-template-columns: .8fr 1.2fr; gap: 72px; } }
+  .qa { border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); interpolate-size: allow-keywords; }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 2px; font-weight: 700; font-size: 1.1rem; letter-spacing: -.015em; line-height: 1.3; -webkit-tap-highlight-color: transparent; transition: color .2s; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--accent); }
+  summary i { flex: none; position: relative; width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line); transition: background .35s var(--ease), transform .45s var(--ease), box-shadow .35s; }
+  summary i::before, summary i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; border-radius: 2px; background: currentColor; transition: transform .45s var(--ease); }
+  summary i::after { transform: rotate(90deg); }
+  details[open] summary i { background: var(--sun); color: var(--navy-800); box-shadow: none; transform: rotate(180deg); }
+  details[open] summary i::after { transform: rotate(0deg); }
+  details p { color: var(--muted); padding: 0 50px 24px 2px; max-width: 38em; }
+  details::details-content { height: 0; overflow: clip; opacity: 0; transition: height .45s var(--ease), opacity .45s var(--ease), content-visibility .45s allow-discrete; }
+  details[open]::details-content { height: auto; opacity: 1; }
+
+  /* ---------- Kontakt ---------- */
+  .contact { position: relative; isolation: isolate; overflow: hidden; background: var(--navy-800); color: #fff; border-radius: 32px; padding: 56px 26px; text-align: center; }
+  .contact::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(50% 80% at 50% 120%, rgba(193,40,61,.6), transparent 70%), radial-gradient(40% 50% at 50% -10%, rgba(28,55,105,.9), transparent 70%); }
+  .contact .kicker { color: var(--sun); }
+  .contact h2 { max-width: 14em; margin: 0 auto; }
+  .contact p { color: rgba(255,255,255,.76); max-width: 30em; margin: 18px auto 0; font-size: 1.08rem; }
+  .contact .actions { justify-content: center; }
+  .contact .who { font-size: .94rem; line-height: 1.7; color: rgba(255,255,255,.55); margin-top: 22px; }
+  .contact .who a { color: #fff; font-weight: 600; font-size: 1rem; text-underline-offset: 4px; text-decoration-color: var(--sun); overflow-wrap: anywhere; }
+  @media (min-width: 860px) { .contact { padding: 96px 72px; } }
+
+  /* ---------- Rechtliches ---------- */
+  .legal { padding: 56px 0; border-top: 1px solid var(--line); }
+  .legal + .legal { padding-top: 0; border-top: 0; }
+  .legal h2 { font-size: 1.4rem; letter-spacing: -.02em; margin-bottom: 14px; }
+  .legal h3 { font-size: 1rem; margin: 26px 0 4px; }
+  .legal p { color: var(--muted); font-size: .95rem; max-width: 46em; margin-top: 8px; }
+  .legal a { color: var(--ink); text-underline-offset: 3px; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 calc(40px + env(safe-area-inset-bottom)); color: var(--muted); font-size: .9rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }
+  footer nav { display: flex; gap: 20px; }
+  footer a { color: var(--muted); text-underline-offset: 3px; }
+  footer a:hover { color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .rise, .js [data-r], .js .step h3, .js .step p { opacity: 1; transform: none; }
+    .js h1 em path, .booked .tick path { stroke-dashoffset: 0; }
+    .msg .w { opacity: 1; }
+  }
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
+<header class="top" id="topbar">
+  <div class="top-in">
     <a class="logo" href="#top" aria-label="Isar Agents Startseite">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor" style="color:var(--accent)"/><path d="M6 20c4-6 8 6 12 0s6-4 8-2" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#FFC533"/><path d="M6 20c4-6 8 6 12 0s6-4 8-2" stroke="#0B1B3A" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
       Isar Agents
     </a>
-    <nav>
-      <a href="#so-gehts">So geht's</a>
-      <a href="#pilot">Pilot</a>
-      <a href="#fragen">Fragen</a>
-      <a class="btn" href="#kontakt">Kontakt</a>
+    <nav aria-label="Hauptnavigation">
+      <a class="link" href="#leistung">Leistung</a>
+      <a class="link" href="#so-gehts">So geht's</a>
+      <a class="link" href="#pilot">Pilot</a>
+      <a class="link" href="#fragen">Fragen</a>
+      <a class="btn small" href="#kontakt">Kostenlos testen</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <div class="wrap hero">
-    <span class="eyebrow">KI-Telefonassistenz aus München</span>
-    <h1>Kein Anruf geht mehr verloren.</h1>
-    <p class="lead">Wenn Ihr Team gerade keine Hand frei hat, geht unser Assistent ans Telefon. Er nimmt Reservierungen an, beantwortet einfache Fragen und gibt alles andere an Sie weiter. Ihre Nummer bleibt, und Ihre Gäste bekommen immer eine Antwort.</p>
-    <div class="actions">
-      <a class="btn" href="#kontakt">Kostenlos testen</a>
-      <a class="btn ghost" href="#so-gehts">So funktioniert es</a>
+
+  <!-- Kopfbereich -->
+  <div class="hero">
+    <div class="rivers" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow rise" style="--i:0"><i></i>KI-Telefonassistenz aus München</span>
+        <h1 class="rise" style="--i:1">Kein Anruf geht mehr <em>verloren.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 13C60 4 120 3 170 9s90 6 126-3"/></svg></em></h1>
+        <p class="lead rise" style="--i:2">Wenn im Betrieb gerade keiner ans Telefon kann, geht unser Assistent ran. Er nimmt Reservierungen an, beantwortet einfache Fragen und gibt alles andere an Ihr Team weiter.</p>
+        <div class="actions rise" style="--i:3">
+          <a class="btn" href="#kontakt">Kostenlos testen <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+          <a class="btn ghost" href="#so-gehts">So funktioniert es</a>
+        </div>
+        <ul class="chips rise" style="--i:4">
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>4 Wochen kostenlos</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Ihre Nummer bleibt</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Monatlich kündbar</li>
+        </ul>
+      </div>
+
+      <div class="stage rise" style="--i:3">
+        <div class="phone" id="demo">
+          <div class="screen">
+            <div class="call-top"><span class="live"><i></i>Anruf läuft</span><span class="timer" id="timer">00:00</span></div>
+            <div class="caller">
+              <div class="avatar"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 20c4-6 8 6 12 0s6-4 8-2" stroke="#0B1B3A" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+              <div><strong>Gasthaus Musterwirt</strong><span>Beispiel-Gespräch</span></div>
+            </div>
+            <div class="wave" id="wave" aria-hidden="true"></div>
+            <div class="chat" id="chat" aria-hidden="true"></div>
+            <p class="sr">Beispiel-Gespräch. Assistent: Guten Abend, Gasthaus Musterwirt. Ich bin der KI-Assistent. Wie kann ich helfen? Gast: Hallo, ich hätte gern einen Tisch für vier. Am Freitag um halb acht. Assistent: Gern. Freitag um 19:30 Uhr für vier Personen ist frei. Auf welchen Namen? Gast: Huber. Assistent: Danke. Der Tisch ist auf Huber reserviert. Bis Freitag! Die Reservierung ist eingetragen.</p>
+          </div>
+        </div>
+        <button class="replay" id="replay" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.8-4.1M2.5 2.5v3h3"/></svg>Noch einmal abspielen</button>
+      </div>
     </div>
   </div>
 
-  <section id="so-gehts">
+  <!-- Zahlen auf einen Blick -->
+  <section aria-label="Auf einen Blick">
     <div class="wrap">
-      <h2>So funktioniert es</h2>
-      <p class="sub">Sie müssen nichts installieren und nichts einrichten. Das übernehmen wir.</p>
-      <div class="grid">
-        <div class="card"><span class="num">1</span><h3>Wir lernen Ihren Betrieb kennen</h3><p>Öffnungszeiten, Regeln für Reservierungen, häufige Fragen. Ein kurzes Gespräch reicht.</p></div>
-        <div class="card"><span class="num">2</span><h3>Wir richten den Assistenten ein</h3><p>Er spricht wie Ihr Team, kennt Ihre Zeiten und trägt Reservierungen in Ihr System ein oder schickt sie Ihnen per Mail oder SMS.</p></div>
-        <div class="card"><span class="num">3</span><h3>Er geht ran, wenn Sie nicht können</h3><p>Über eine Rufumleitung, zum Beispiel wenn nach 20 Sekunden niemand abnimmt. Gehen Sie selbst ran, merkt keiner etwas.</p></div>
+      <div class="facts">
+        <div class="fact" data-r style="--i:0"><b>4</b><strong>Wochen Pilot</strong><span>Kostenlos, im echten Betrieb.</span></div>
+        <div class="fact" data-r style="--i:1"><b>2</b><strong>Sprachen</strong><span>Deutsch und Englisch.</span></div>
+        <div class="fact" data-r style="--i:2"><b>1</b><strong>Nummer</strong><span>Ihre. Die bleibt, wie sie ist.</span></div>
+        <div class="fact" data-r style="--i:3"><b>0</b><strong>Aufwand</strong><span>Wir richten alles für Sie ein.</span></div>
       </div>
     </div>
   </section>
 
-  <section>
+  <!-- Großer Satz -->
+  <section class="sec">
     <div class="wrap">
-      <h2>Was der Assistent übernimmt</h2>
-      <p class="sub">Die Standardanrufe, die im Alltag am meisten Zeit kosten. Alles Besondere bleibt bei Ihnen.</p>
-      <ul class="check">
-        <li><strong>Reservierungen</strong> annehmen, ändern und absagen</li>
-        <li><strong>Öffnungszeiten und Anfahrt</strong> erklären</li>
-        <li><strong>Häufige Fragen</strong>, die Sie vorgeben, etwa zu Hunden oder Kinderwagen</li>
-        <li><strong>Rückrufwünsche</strong> aufnehmen und an Sie weitergeben</li>
-        <li><strong>Deutsch und Englisch</strong>, je nachdem, wie der Anrufer spricht</li>
-        <li><strong>Ehrlich:</strong> Er sagt am Anfang, dass er eine KI ist</li>
-      </ul>
+      <p class="story" id="story">Freitagabend, 19 Uhr. Das Haus ist voll. Alle Hände sind am Gast. Das Telefon klingelt trotzdem. <span class="hl">Ab jetzt geht jemand ran.</span></p>
     </div>
   </section>
 
+  <!-- Leistungen -->
+  <section class="sec" id="leistung" style="padding-top:0">
+    <div class="wrap">
+      <span class="kicker" data-r>Leistung</span>
+      <h2 data-r>Was der Assistent <em>übernimmt.</em></h2>
+      <p class="sub" data-r>Die Standardanrufe, die im Alltag am meisten Zeit kosten. Alles Besondere bleibt bei Ihnen.</p>
+
+      <div class="feat">
+        <article class="card" data-r style="--i:0">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></div>
+          <h3>Reservierungen</h3><p>Annehmen, ändern und absagen. Direkt im Gespräch.</p>
+        </article>
+        <article class="card" data-r style="--i:1">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></div>
+          <h3>Öffnungszeiten und Anfahrt</h3><p>Wann Sie offen haben und wie man zu Ihnen kommt.</p>
+        </article>
+        <article class="card" data-r style="--i:2">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 11.500a8 8 0 0 1-11.900 7L4 20l1.400-4.300A8 8 0 1 1 20.500 11.500z"/><path d="M9.800 9.300a2.300 2.300 0 1 1 3.200 2.100c-.6.300-1 .8-1 1.400M12 15.600v.1"/></svg></div>
+          <h3>Häufige Fragen</h3><p>Sie geben die Antworten vor. Etwa zu Hunden oder Kinderwagen.</p>
+        </article>
+        <article class="card" data-r style="--i:0">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 3.500h3l1.500 4-2 1.500a11 11 0 0 0 6 6l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z"/><path d="M15 3.500h5.500V9M20.500 3.500L14.500 9.500"/></svg></div>
+          <h3>Rückrufwünsche</h3><p>Name und Nummer aufnehmen und an Sie weitergeben.</p>
+        </article>
+        <article class="card" data-r style="--i:1">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.500 2.300 3.800 5.200 3.800 8.500s-1.300 6.200-3.800 8.500c-2.500-2.300-3.800-5.200-3.800-8.500S9.500 5.800 12 3.500z"/></svg></div>
+          <h3>Deutsch und Englisch</h3><p>Je nachdem, wie der Anrufer spricht.</p>
+        </article>
+        <article class="card" data-r style="--i:2">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.500c0 4.300-2.900 7.900-7 9.500-4.100-1.600-7-5.200-7-9.500V6l7-3z"/><path d="M8.800 12.200l2.300 2.300 4.300-4.600"/></svg></div>
+          <h3>Ehrlich von Anfang an</h3><p>Er sagt gleich zu Beginn, dass er eine KI ist.</p>
+        </article>
+      </div>
+
+      <div class="rest" data-r>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.5-3.600 3.100-5.500 6.500-5.500s6 1.900 6.500 5.500M16 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14.800c1.700.8 2.700 2.500 3 5.200"/></svg></div>
+        <div>
+          <h3>Und alles andere? Geht an Ihr Team.</h3>
+          <p>Sonderwünsche, Beschwerden, Fragen zu Allergien: Der Assistent nimmt Name und Nummer auf und gibt es an Sie weiter. Er rät nicht und erfindet nichts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ablauf -->
+  <section class="sec" id="so-gehts" style="padding-top:0">
+    <div class="wrap flow">
+      <div class="flow-head">
+        <span class="kicker" data-r>So geht's</span>
+        <h2 data-r>In vier Schritten <em>am Telefon.</em></h2>
+        <p class="sub" data-r>Sie müssen nichts installieren und nichts einrichten. Das übernehmen wir.</p>
+      </div>
+      <ol class="steps" id="steps">
+        <li class="step"><h3>Wir lernen Ihren Betrieb kennen</h3><p>Öffnungszeiten, Regeln für Reservierungen, häufige Fragen. Ein kurzes Gespräch reicht.</p></li>
+        <li class="step"><h3>Wir richten den Assistenten ein</h3><p>Er spricht wie Ihr Team, kennt Ihre Zeiten und trägt Reservierungen in Ihr System ein oder schickt sie Ihnen per Mail oder SMS.</p></li>
+        <li class="step"><h3>Er geht ran, wenn Sie nicht können</h3><p>Über eine Rufumleitung, zum Beispiel wenn nach 20 Sekunden niemand abnimmt. Gehen Sie selbst ran, merkt keiner etwas.</p></li>
+        <li class="step"><h3>Wir bleiben dran</h3><p>Neue Zeiten, Feiertage, neue Fragen: Sie sagen Bescheid, wir ändern es. Sie haben einen festen Ansprechpartner.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Pilot -->
   <section id="pilot">
     <div class="wrap">
-      <div class="pilot">
-        <h2>4 Wochen kostenlos testen</h2>
+      <div class="pilot" data-r>
+        <span class="big" aria-hidden="true">4</span>
+        <span class="kicker">Pilot</span>
+        <h2>4 Wochen <em>kostenlos</em> testen.</h2>
         <p>Wir starten gerade mit den ersten Betrieben in München. Im Pilot richten wir alles für Sie ein, und Sie testen den Assistenten 4 Wochen im echten Betrieb. Danach entscheiden Sie, ob Sie weitermachen. Es gibt keine Mindestlaufzeit.</p>
         <p>Vorher zeigen wir Ihnen gern eine Demo, in der Sie mit Ihrem eigenen Assistenten sprechen.</p>
-        <div class="actions"><a class="btn" href="#kontakt">Pilot anfragen</a></div>
+        <div class="actions">
+          <a class="btn" href="#kontakt">Kostenlos testen <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+        </div>
+        <ul class="terms">
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.500l4 4L16 6"/></svg>Einrichtung durch uns</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.500l4 4L16 6"/></svg>Keine Mindestlaufzeit</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.500l4 4L16 6"/></svg>Danach monatlich kündbar</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section id="fragen">
-    <div class="wrap">
-      <h2>Häufige Fragen</h2>
-      <details><summary>Merken meine Gäste, dass sie mit einer KI sprechen?</summary><p>Ja, und das ist gewollt. Der Assistent sagt es gleich zu Beginn. Danach führt er ein normales Gespräch, in kurzen Sätzen und ohne Warteschleife.</p></details>
-      <details><summary>Muss ich meine Telefonnummer ändern?</summary><p>Nein. Ihre Nummer bleibt. Sie stellen nur eine Rufumleitung ein, zum Beispiel "bei Nichtmelden nach 20 Sekunden" oder "bei besetzt". Wir zeigen Ihnen, wie das geht.</p></details>
-      <details><summary>Was passiert bei Fragen, die der Assistent nicht beantworten kann?</summary><p>Er sagt das ehrlich und nimmt einen Rückrufwunsch mit Name und Nummer auf, oder er verbindet direkt mit Ihnen. Zu Allergien gibt er nie Auskunft, das bleibt bei Ihrem Team.</p></details>
-      <details><summary>Werden die Gespräche aufgezeichnet?</summary><p>Nein, es gibt keine Tonaufnahme. Welche Daten zur Reservierung gespeichert werden und wie lange, regeln wir mit Ihnen vorab in einem Vertrag zur Auftragsverarbeitung.</p></details>
-      <details><summary>Was kostet das nach dem Pilot?</summary><p>Einen festen Monatsbetrag, abhängig von der Größe Ihres Betriebs und davon, ob wir ein Buchungssystem anbinden. Monatlich kündbar. Wir besprechen das vor dem Pilot, ohne Überraschungen.</p></details>
+  <!-- Fragen -->
+  <section class="sec" id="fragen">
+    <div class="wrap faq">
+      <div>
+        <span class="kicker" data-r>Fragen</span>
+        <h2 data-r>Häufige <em>Fragen.</em></h2>
+      </div>
+      <div class="qa" data-r>
+        <details><summary>Merken meine Gäste, dass sie mit einer KI sprechen?<i></i></summary><p>Ja, und das ist gewollt. Der Assistent sagt es gleich zu Beginn. Danach führt er ein normales Gespräch, in kurzen Sätzen und ohne Warteschleife.</p></details>
+        <details><summary>Muss ich meine Telefonnummer ändern?<i></i></summary><p>Nein. Ihre Nummer bleibt. Sie stellen nur eine Rufumleitung ein, zum Beispiel "bei Nichtmelden nach 20 Sekunden" oder "bei besetzt". Wir zeigen Ihnen, wie das geht.</p></details>
+        <details><summary>Was passiert bei Fragen, die der Assistent nicht beantworten kann?<i></i></summary><p>Er sagt das ehrlich und nimmt einen Rückrufwunsch mit Name und Nummer auf, oder er verbindet direkt mit Ihnen. Zu Allergien gibt er nie Auskunft, das bleibt bei Ihrem Team.</p></details>
+        <details><summary>Werden die Gespräche aufgezeichnet?<i></i></summary><p>Nein, es gibt keine Tonaufnahme. Welche Daten zur Reservierung gespeichert werden und wie lange, regeln wir mit Ihnen vorab in einem Vertrag zur Auftragsverarbeitung.</p></details>
+        <details><summary>Was kostet das nach dem Pilot?<i></i></summary><p>Einen festen Monatsbetrag, abhängig von der Größe Ihres Betriebs und davon, ob wir ein Buchungssystem anbinden. Monatlich kündbar. Wir besprechen das vor dem Pilot, ohne Überraschungen.</p></details>
+      </div>
     </div>
   </section>
 
-  <section id="kontakt">
+  <!-- Kontakt -->
+  <section id="kontakt" style="padding-bottom:88px">
     <div class="wrap">
-      <h2>Kontakt</h2>
-      <p class="sub">Schreiben Sie uns kurz, wie Ihr Betrieb heißt und wann wir Sie am besten erreichen. Wir melden uns innerhalb von einem Werktag.</p>
-      <div class="actions"><a class="btn" href="mailto:juliusbartels@outlook.com?subject=Anfrage%20Isar%20Agents">juliusbartels@outlook.com</a></div>
-      <p style="color:var(--muted);margin-top:20px">Julius Bartels, München</p>
+      <div class="contact" data-r>
+        <span class="kicker">Kontakt</span>
+        <h2>Probieren Sie es <em>einfach aus.</em></h2>
+        <p>Schreiben Sie uns kurz, wie Ihr Betrieb heißt und wann wir Sie am besten erreichen. Wir melden uns innerhalb von einem Werktag.</p>
+        <div class="actions">
+          <a class="btn" href="mailto:juliusbartels@outlook.com?subject=Anfrage%20Isar%20Agents">E-Mail schreiben <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+        </div>
+        <p class="who"><a href="mailto:juliusbartels@outlook.com?subject=Anfrage%20Isar%20Agents">juliusbartels@outlook.com</a><br>Julius Bartels, München</p>
+      </div>
     </div>
   </section>
 
@@ -198,9 +523,132 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Isar Agents, München</span>
-    <span><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></span>
+    <nav aria-label="Rechtliches"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></nav>
   </div>
 </footer>
 
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s) { return document.querySelector(s); };
+
+  /* Kopfleiste */
+  var top = $('#topbar');
+  function onTop() { top.classList.toggle('stuck', scrollY > 24); }
+
+  /* Wellen im Kopfbereich (die Isar) */
+  var rivers = $('.rivers');
+  function wave(y, amp, op, w) { return '<path d="M0 ' + y + ' q150 -' + amp + ' 300 0' + ' t300 0'.repeat(15) + '" fill="none" stroke="#fff" stroke-opacity="' + op + '" stroke-width="' + w + '"/>'; }
+  rivers.innerHTML =
+    '<svg viewBox="0 0 4800 220">' + wave(120, 46, .10, 1.5) + wave(170, 34, .07, 1.5) + '</svg>' +
+    '<svg viewBox="0 0 4800 220">' + wave(90, 60, .08, 1.5) + '<path d="M0 150 q150 -40 300 0' + ' t300 0'.repeat(15) + '" fill="none" stroke="#FFC533" stroke-opacity=".35" stroke-width="1.5"/></svg>';
+
+  /* Einblenden beim Scrollen */
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+  document.querySelectorAll('[data-r]').forEach(function (el) { io.observe(el); });
+
+  /* Großer Satz: Wörter füllen sich beim Scrollen */
+  var story = $('#story'), words = [];
+  (function split(node) {
+    Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) {
+        var f = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function (t) {
+          if (!t.trim()) { f.appendChild(document.createTextNode(t)); return; }
+          var s = document.createElement('span'); s.className = 'w'; s.textContent = t; f.appendChild(s); words.push(s);
+        });
+        node.replaceChild(f, n);
+      } else split(n);
+    });
+  })(story);
+
+  var steps = $('#steps'), stepEls = steps.querySelectorAll('.step');
+
+  function onScroll() {
+    onTop();
+    var vh = innerHeight;
+    if (!reduce) {
+      var r = story.getBoundingClientRect();
+      var p = (vh * .9 - r.top) / (r.height + vh * .45);
+      p = Math.max(0, Math.min(1, p)) * (words.length + 3);
+      for (var i = 0; i < words.length; i++) words[i].style.opacity = Math.max(.16, Math.min(1, p - i));
+    }
+    var s = steps.getBoundingClientRect(), line = vh * .62;
+    steps.style.setProperty('--p', Math.max(0, Math.min(1, (line - s.top - 24) / (s.height - 84))));
+    stepEls.forEach(function (el) { el.classList.toggle('on', reduce || el.getBoundingClientRect().top < line); });
+  }
+  var tick = false;
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; onScroll(); }); } }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  /* Lichtfleck auf den Karten */
+  if (matchMedia('(hover: hover)').matches) document.querySelectorAll('.card').forEach(function (c) {
+    c.addEventListener('pointermove', function (e) { var b = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - b.left) + 'px'); c.style.setProperty('--my', (e.clientY - b.top) + 'px'); });
+  });
+
+  /* Immer nur eine Frage offen */
+  var qs = document.querySelectorAll('.qa details');
+  qs.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) qs.forEach(function (o) { if (o !== d) o.open = false; }); }); });
+
+  /* Beispiel-Gespräch */
+  var chat = $('#chat'), waveEl = $('#wave'), timer = $('#timer'), demo = $('#demo');
+  for (var i = 0; i < 30; i++) { var b = document.createElement('b'); b.style.setProperty('--n', i); b.style.setProperty('--h', (.35 + Math.abs(Math.sin(i * 1.7)) * .65).toFixed(2)); waveEl.appendChild(b); }
+  var talk = [
+    ['bot', 'Guten Abend, Gasthaus Musterwirt. Ich bin der KI-Assistent. Wie kann ich helfen?'],
+    ['guest', 'Hallo, ich hätte gern einen Tisch für vier. Am Freitag um halb acht.'],
+    ['bot', 'Gern. Freitag um 19:30 Uhr für vier Personen ist frei. Auf welchen Namen?'],
+    ['guest', 'Huber.'],
+    ['bot', 'Danke. Der Tisch ist auf Huber reserviert. Bis Freitag!']
+  ];
+  var bookedHTML = '<div class="tick"><svg viewBox="0 0 20 20"><path pathLength="1" d="M4.500 10.500l3.800 3.800L15.500 6.500"/></svg></div><div><strong>Reservierung eingetragen</strong><span>Fr, 19:30 Uhr · 4 Personen · Huber</span></div>';
+  var run = 0, visible = false, secs = 0, clock = null;
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function bubble(who) { var m = document.createElement('div'); m.className = 'msg ' + who; m.innerHTML = '<small>' + (who === 'bot' ? 'Assistent' : 'Gast') + '</small>'; chat.appendChild(m); return m; }
+  function card() { var c = document.createElement('div'); c.className = 'booked'; c.innerHTML = bookedHTML; chat.appendChild(c); }
+  function setTime() { timer.textContent = '00:' + String(secs).padStart(2, '0'); }
+
+  async function play() {
+    var me = ++run;
+    chat.innerHTML = ''; secs = 0; setTime(); clearInterval(clock);
+    clock = setInterval(function () { if (secs < 59) { secs++; setTime(); } }, 1000);
+    await sleep(700);
+    for (var i = 0; i < talk.length; i++) {
+      if (me !== run) return;
+      var who = talk[i][0], parts = talk[i][1].split(' ');
+      waveEl.className = 'wave ' + who;
+      var m = bubble(who);
+      for (var k = 0; k < parts.length; k++) {
+        if (me !== run) return;
+        var s = document.createElement('span'); s.className = 'w'; s.textContent = parts[k] + ' '; m.appendChild(s);
+        await sleep(who === 'bot' ? 115 : 135);
+      }
+      waveEl.className = 'wave';
+      await sleep(650);
+    }
+    if (me !== run) return;
+    card(); clearInterval(clock);
+    await sleep(6500);
+    if (me === run && visible) play();
+  }
+  function showAll() {
+    chat.innerHTML = '';
+    talk.forEach(function (t) { bubble(t[0]).appendChild(document.createTextNode(t[1])); });
+    card(); timer.textContent = '00:24';
+  }
+  if (reduce) { showAll(); $('#replay').hidden = true; }
+  else {
+    var started = false;
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      if (visible && !started) { started = true; play(); }
+      else if (visible && !chat.querySelector('.msg')) play();
+    }, { threshold: .35 }).observe(demo);
+    $('#replay').addEventListener('click', play);
+  }
+})();
+</script>
 </body>
 </html>
