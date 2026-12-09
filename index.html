@@ -210,6 +210,18 @@
   .js .step h3, .js .step p { transition: opacity .7s var(--ease), transform .7s var(--ease); }
   @media (min-width: 980px) { #steps { max-width: 760px; margin-left: 0; } #steps .step { padding-bottom: 56px; } }
 
+  /* ---------- Ablauf im Apple-Stil: ein Schritt nach dem anderen ---------- */
+  .stage { position: relative; height: 340vh; margin-top: 24px; }
+  .stage-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .bigsteps { list-style: none; position: relative; will-change: transform; }
+  .bs { padding: 7vh 0; transform-origin: left center; will-change: opacity, transform; }
+  .bs small { display: block; font-size: 1rem; font-weight: 700; color: var(--sky); letter-spacing: -.005em; }
+  .bs h3 { font-size: clamp(2.3rem, 7.4vw, 5rem); line-height: 1.02; letter-spacing: -.045em; font-weight: 700; margin-top: 10px; max-width: 13em; text-wrap: balance; }
+  .bs p { color: var(--muted); font-size: clamp(1.1rem, 2.4vw, 1.4rem); line-height: 1.45; max-width: 28em; margin-top: 16px; text-wrap: pretty; }
+  .no-pin .stage { height: auto; }
+  .no-pin .stage-pin { position: static; height: auto; overflow: visible; }
+  .no-pin .bs { opacity: 1 !important; transform: none !important; }
+
   /* ---------- Anrufablauf im Kopfbereich ---------- */
   .demo-no { margin-top: 14px; font-size: .95rem; font-weight: 500; opacity: .95; }
   .demo-no a { font-weight: 700; text-underline-offset: 4px; }
@@ -395,12 +407,18 @@
       <span class="kicker" data-r>Ablauf</span>
       <h2 data-r>In vier Schritten startklar.</h2>
       <p class="sub" data-r>Sie müssen nichts installieren und nichts einrichten. Das übernehmen wir.</p>
-      <ol class="steps" id="steps">
-        <li class="step"><small>Schritt 1</small><h3>Wir lernen Ihren Betrieb kennen</h3><p>Öffnungszeiten, Regeln, häufige Fragen. Ein kurzes Gespräch reicht.</p></li>
-        <li class="step"><small>Schritt 2</small><h3>Wir richten den Assistenten ein</h3><p>Er kennt Ihre Zeiten und trägt Termine in Ihr System ein. Oder er schickt sie Ihnen per Mail.</p></li>
-        <li class="step"><small>Schritt 3</small><h3>Er geht ran, wenn Sie es wollen</h3><p>Sofort für alles, nach 30 Sekunden oder nur außerhalb der Öffnungszeiten. Gehen Sie selbst ran, merkt keiner etwas.</p></li>
-        <li class="step"><small>Schritt 4</small><h3>Wir bleiben dran</h3><p>Neue Zeiten, Feiertage, neue Fragen: Sie sagen Bescheid, wir ändern es. Sie haben einen festen Ansprechpartner.</p></li>
+    </div>
+    <div class="stage" id="stage">
+      <div class="stage-pin">
+      <ol class="bigsteps wrap" id="steps">
+        <li class="bs"><small>Schritt 1</small><h3>Wir lernen Ihren Betrieb kennen</h3><p>Öffnungszeiten, Regeln, häufige Fragen. Ein kurzes Gespräch reicht.</p></li>
+        <li class="bs"><small>Schritt 2</small><h3>Wir richten den Assistenten ein</h3><p>Er kennt Ihre Zeiten und trägt Termine in Ihr System ein. Oder er schickt sie Ihnen per Mail.</p></li>
+        <li class="bs"><small>Schritt 3</small><h3>Er geht ran, wenn Sie es wollen</h3><p>Sofort für alles, nach 30 Sekunden oder nur außerhalb der Öffnungszeiten. Gehen Sie selbst ran, merkt keiner etwas.</p></li>
+        <li class="bs"><small>Schritt 4</small><h3>Wir bleiben dran</h3><p>Neue Zeiten, Feiertage, neue Fragen: Sie sagen Bescheid, wir ändern es. Sie haben einen festen Ansprechpartner.</p></li>
       </ol>
+      </div>
+    </div>
+    <div class="wrap">
     </div>
   </section>
 
@@ -532,6 +550,8 @@
   var story = $('#story'), words = split(story, []);
   var lists = Array.prototype.slice.call(document.querySelectorAll('.steps'));
   var grow = document.querySelectorAll('[data-grow]');
+  var stage = $('#stage'), track = $('#steps'), bss = Array.prototype.slice.call(track.querySelectorAll('.bs'));
+  if (reduce) document.documentElement.classList.add('no-pin');
 
   function onScroll() {
     var y = scrollY, vh = innerHeight;
@@ -559,6 +579,21 @@
       var sp = clamp((vh * .7 - s.top) / s.height);
       l.style.setProperty('--p', sp.toFixed(3));
       els.forEach(function (el, i) { el.classList.toggle('on', sp * els.length > i + .05); });
+    });
+
+    /* Ablauf: ein Schritt groß in der Mitte, die vorigen werden blasser und rutschen nach oben */
+    var st = stage.getBoundingClientRect();
+    var run = st.height - vh;
+    var q = clamp(-st.top / run) * (bss.length - 1);
+    var a = Math.floor(q), b = Math.min(a + 1, bss.length - 1), f = q - a;
+    var ca = bss[a].offsetTop + bss[a].offsetHeight / 2, cb = bss[b].offsetTop + bss[b].offsetHeight / 2;
+    var c = ca + (cb - ca) * f;
+    track.style.transform = 'translate3d(0,' + (vh / 2 - c).toFixed(1) + 'px,0)';
+    bss.forEach(function (el, i) {
+      var d = i - q, ad = Math.abs(d);
+      var o = d < 0 ? Math.max(.14, 1 - ad * .8) : Math.max(0, 1 - ad * 1.15);
+      el.style.opacity = o.toFixed(3);
+      el.style.transform = 'scale(' + (1 - Math.min(ad, 1) * .08).toFixed(4) + ')';
     });
 
     /* Blöcke wachsen beim Hereinscrollen */
