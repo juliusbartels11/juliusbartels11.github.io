@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Isar Agents: KI-Telefonassistenz aus München</title>
-<meta name="description" content="Isar Agents aus München: Ein KI-Telefonassistent geht ran, wenn Ihr Team keine Hand frei hat. Er nimmt Reservierungen an, beantwortet Fragen und gibt alles andere an Sie weiter.">
+<meta name="description" content="Isar Agents aus München: Ein KI-Telefonassistent geht ran, wenn Ihr Team keine Hand frei hat. Er nimmt Anliegen und Termine auf, beantwortet Fragen und gibt alles andere an Sie weiter. Persönlich eingerichtet, 4 Wochen kostenlos.">
 <meta name="theme-color" content="#0090F5">
 <link rel="canonical" href="https://isaragents.de/">
 <meta property="og:title" content="Isar Agents: KI-Telefonassistenz aus München">
@@ -203,13 +203,33 @@
   .step p { color: var(--muted); margin-top: 8px; max-width: 30em; }
   .js .step h3, .js .step p { opacity: .32; transition: opacity .7s var(--ease); }
   .js .step.on h3, .js .step.on p { opacity: 1; }
-  @media (min-width: 980px) {
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; margin-top: 84px; padding: 44px 0 0; }
-    .steps::before, .steps::after { left: 0; right: 0; top: 6px; bottom: auto; width: auto; height: 2px; }
-    .steps::after { transform-origin: left; transform: scaleX(var(--p, 0)); }
-    .step { padding-bottom: 0; }
-    .step::before { left: 0; top: -44px; }
-  }
+  .js .step h3, .js .step p, .js .step .mailnote, .js .step .modes { transform: translateY(10px); }
+  .js .step.on h3, .js .step.on p, .js .step.on .mailnote, .js .step.on .modes { transform: none; }
+  .js .step .mailnote, .js .step .modes { opacity: .32; transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .js .step.on .mailnote, .js .step.on .modes { opacity: 1; }
+  .js .step h3, .js .step p { transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  @media (min-width: 980px) { #steps { max-width: 760px; margin-left: 0; } #steps .step { padding-bottom: 56px; } }
+
+  /* ---------- Anrufablauf im Kopfbereich ---------- */
+  .demo-no { margin-top: 14px; font-size: .95rem; font-weight: 500; opacity: .95; }
+  .demo-no a { font-weight: 700; text-underline-offset: 4px; }
+  .flow-panel { padding-bottom: 8px; }
+  .steps.flow { margin: 24px 22px 18px; }
+  .steps.flow .step { padding-bottom: 30px; }
+  .steps.flow .step:last-child { padding-bottom: 6px; }
+  .steps.flow h3 { font-size: 1.15rem; }
+  .steps.flow p { font-size: .98rem; }
+  .steps.flow .quote { font-style: italic; }
+  .mailnote { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--soft); font-size: .92rem; }
+  .mailnote svg { width: 22px; height: 22px; color: var(--sky); flex: none; }
+  .mailnote strong { display: block; letter-spacing: -.01em; }
+  .mailnote span { color: var(--muted); }
+  .mailnote span strong { color: var(--ink); }
+  .modes { list-style: none; display: grid; gap: 8px; margin-top: 12px; }
+  .modes li { padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; font-size: .95rem; letter-spacing: -.01em; }
+  @media (min-width: 620px) { .steps.flow { margin: 30px 30px 22px; } .modes { grid-template-columns: repeat(3, 1fr); } }
+  .btn > svg:first-child { width: 19px; height: 19px; }
+  @media (hover: hover) { .btn:hover > svg:first-child { transform: none; } }
 
   /* ---------- Pilot ---------- */
   .pilot { background: var(--soft); border-radius: 28px; padding: 44px 24px; will-change: transform; }
@@ -242,6 +262,10 @@
   .contact p { max-width: 28em; margin: 18px auto 0; font-size: 1.14rem; font-weight: 500; line-height: 1.45; text-wrap: pretty; }
   .contact .who { font-size: .95rem; line-height: 1.7; margin-top: 24px; opacity: .95; }
   .contact .who a { font-weight: 700; font-size: 1.04rem; text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .contact .person { display: inline-flex; align-items: center; gap: 12px; margin-top: 28px; padding: 10px 18px 10px 10px; border-radius: 999px; background: rgba(255,255,255,.16); text-align: left; font-size: .92rem; line-height: 1.3; }
+  .contact .person strong { display: block; font-size: 1rem; }
+  .contact .avatar { width: 42px; height: 42px; border-radius: 50%; background: #fff; color: var(--sky); display: grid; place-items: center; font-weight: 700; flex: none; }
+  .contact .actions { margin-top: 26px; }
   @media (min-width: 860px) { .contact { padding: 116px 80px; border-radius: 36px; } }
 
   /* ---------- Rechtliches ---------- */
@@ -292,40 +316,35 @@
       <div id="heroCopy">
         <span class="eyebrow rise" style="--i:0">KI-Telefonassistenz aus München</span>
         <h1 class="rise" style="--i:1">Kein Anruf geht mehr verloren.</h1>
-        <p class="lead rise" style="--i:2">Unser Assistent geht ran, wenn Ihr Team keine Hand frei hat. Er nimmt Reservierungen an und beantwortet die üblichen Fragen.</p>
+        <p class="lead rise" style="--i:2">Unser Assistent geht ran, wenn Ihr Team keine Hand frei hat. Er nimmt Anliegen und Termine auf und beantwortet die üblichen Fragen.</p>
         <div class="actions rise" style="--i:3">
-          <a class="btn" href="#kontakt">Kostenlos testen <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-          <a class="btn quiet" href="#so-gehts">So läuft es ab</a>
+          <a class="btn" href="tel:DEMO-NUMMER"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3l1.500 4-2 1.200a9 9 0 0 0 4.300 4.300L13 10.500l4 1.500v3a2 2 0 0 1-2 2A13 13 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg> Jetzt anrufen und testen</a>
+          <a class="btn quiet" href="#kontakt">Kontakt aufnehmen</a>
         </div>
-        <ul class="chips rise" style="--i:4">
+        <p class="demo-no rise" style="--i:4">Demo-Nummer: <a href="tel:DEMO-NUMMER">089 [Demo-Nummer]</a> · rund um die Uhr</p>
+        <ul class="chips rise" style="--i:5">
           <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.500l3.2 3L13 4.5"/></svg>4 Wochen kostenlos</li>
           <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.500l3.2 3L13 4.5"/></svg>Ihre Nummer bleibt</li>
           <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.500l3.2 3L13 4.5"/></svg>Monatlich kündbar</li>
         </ul>
       </div>
 
-      <div class="demo rise" style="--i:5" id="demo">
-        <div class="panel" role="group" aria-label="Beispiel-Gespräch">
+      <div class="demo rise" style="--i:6" id="demo">
+        <div class="panel flow-panel">
           <div class="panel-top">
-            <span class="live"><i></i>Anruf läuft</span>
-            <span class="name">Gasthaus Musterwirt, Beispiel</span>
-            <span class="gap"></span>
-            <span class="bars" id="bars" aria-hidden="true"><b style="--n:0"></b><b style="--n:1"></b><b style="--n:2"></b><b style="--n:3"></b><b style="--n:4"></b></span>
-            <span class="timer" id="timer" aria-hidden="true">00:00</span>
+            <span class="live"><i></i>So läuft ein Anruf</span>
+            <span class="name">Beispiel</span>
           </div>
-          <div class="lines" id="lines">
-            <div class="line bot"><span class="who">Assistent</span><p>Guten Abend, Gasthaus Musterwirt. Ich bin der KI-Assistent. Wie kann ich helfen?</p></div>
-            <div class="line guest"><span class="who">Gast</span><p>Hallo, ich hätte gern einen Tisch für vier. Am Freitag um halb acht.</p></div>
-            <div class="line bot"><span class="who">Assistent</span><p>Gern. Freitag um 19:30 Uhr für vier Personen ist frei. Auf welchen Namen?</p></div>
-            <div class="line guest"><span class="who">Gast</span><p>Huber.</p></div>
-            <div class="line bot"><span class="who">Assistent</span><p>Danke. Der Tisch ist auf Huber reserviert. Bis Freitag!</p></div>
-          </div>
-          <div class="done" id="done">
-            <div class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M4.5 10.500l3.8 3.800L15.5 6.5"/></svg></div>
-            <div><strong>Reservierung eingetragen</strong><span>Fr, 19:30 Uhr · 4 Personen · Huber</span></div>
-          </div>
+          <ol class="steps flow">
+            <li class="step"><small>14:32 Uhr</small><h3>Ein Kunde ruft an</h3><p>Ihr Team ist gerade beschäftigt. Früher wäre das ein verpasster Anruf gewesen.</p></li>
+            <li class="step"><small>Nach 2 Sekunden</small><h3>Ihr Assistent geht ran</h3><p class="quote">"Guten Tag, Muster und Partner. Sie sprechen mit unserer KI-Assistenz. Wie kann ich helfen?"</p></li>
+            <li class="step"><small>Im Gespräch</small><h3>Er nimmt das Anliegen auf</h3><p>Name, Rückrufnummer und worum es geht. Am Ende liest er alles noch einmal vor.</p></li>
+            <li class="step"><small>Direkt danach</small><h3>Termin eingetragen, Notiz bei Ihnen</h3><p>Sie bekommen eine kurze, sortierte Mail. Kein Zettel, nichts geht verloren.</p>
+              <div class="mailnote"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="2"/><path d="M3.500 6l6.500 5 6.500-5"/></svg><span><strong>Rückruf: Frau Huber</strong>möchte einen Termin nächste Woche</span></div></li>
+            <li class="step"><small>Ganz wie Sie wollen</small><h3>Sie entscheiden, wann er rangeht</h3><p>Wir richten ihn so ein, wie es zu Ihnen passt. Persönlich, mit festem Ansprechpartner.</p>
+              <ul class="modes"><li>Sofort, für alles</li><li>Nur außerhalb der Öffnungszeiten</li><li>Wenn nach 30 Sekunden keiner abnimmt</li></ul></li>
+          </ol>
         </div>
-        <button class="replay" id="replay" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.8-4.100M2.5 2.500v3h3"/></svg>Noch einmal abspielen</button>
       </div>
     </div>
   </div>
@@ -343,7 +362,7 @@
 
   <section class="sec">
     <div class="wrap">
-      <p class="story" id="story">Freitagabend, 19 Uhr. Das Haus ist voll. Das Telefon klingelt trotzdem. <span class="hl">Ab jetzt geht jemand ran.</span></p>
+      <p class="story" id="story">Montagmorgen, 9 Uhr. Alle haben zu tun. Das Telefon klingelt trotzdem. <span class="hl">Ab jetzt geht jemand ran.</span></p>
     </div>
   </section>
 
@@ -356,16 +375,16 @@
       </div>
       <div>
         <ol class="rows">
-          <li class="row" data-r><span class="n">01</span><h3 class="tx">Reservierungen</h3><p class="tx">Annehmen, ändern und absagen. Direkt im Gespräch.</p></li>
+          <li class="row" data-r><span class="n">01</span><h3 class="tx">Termine und Reservierungen</h3><p class="tx">Er nimmt Wünsche auf und trägt sie ein, oder schickt sie Ihnen.</p></li>
           <li class="row" data-r><span class="n">02</span><h3 class="tx">Öffnungszeiten und Anfahrt</h3><p class="tx">Wann Sie offen haben und wie man zu Ihnen kommt.</p></li>
-          <li class="row" data-r><span class="n">03</span><h3 class="tx">Häufige Fragen</h3><p class="tx">Sie geben die Antworten vor. Etwa zu Hunden oder Kinderwagen.</p></li>
+          <li class="row" data-r><span class="n">03</span><h3 class="tx">Häufige Fragen</h3><p class="tx">Sie geben die Antworten vor. Etwa zu Preisen, Unterlagen oder Parkplätzen.</p></li>
           <li class="row" data-r><span class="n">04</span><h3 class="tx">Rückrufwünsche</h3><p class="tx">Er nimmt Name und Nummer auf und gibt sie an Sie weiter.</p></li>
           <li class="row" data-r><span class="n">05</span><h3 class="tx">Deutsch und Englisch</h3><p class="tx">Er antwortet in der Sprache des Anrufers.</p></li>
           <li class="row" data-r><span class="n">06</span><h3 class="tx">Ehrlich von Anfang an</h3><p class="tx">Er sagt gleich zu Beginn, dass er eine KI ist.</p></li>
         </ol>
         <div class="note" data-r>
           <strong>Alles andere geht an Ihr Team.</strong>
-          <p>Sonderwünsche, Beschwerden, Fragen zu Allergien: Der Assistent nimmt Name und Nummer auf. Er rät nicht und erfindet nichts.</p>
+          <p>Sonderfälle, Beschwerden, medizinische oder rechtliche Fragen: Der Assistent nimmt Name und Nummer auf. Er rät nicht und erfindet nichts.</p>
         </div>
       </div>
     </div>
@@ -377,9 +396,9 @@
       <h2 data-r>In vier Schritten startklar.</h2>
       <p class="sub" data-r>Sie müssen nichts installieren und nichts einrichten. Das übernehmen wir.</p>
       <ol class="steps" id="steps">
-        <li class="step"><small>Schritt 1</small><h3>Wir lernen Ihren Betrieb kennen</h3><p>Öffnungszeiten, Regeln für Reservierungen, häufige Fragen. Ein kurzes Gespräch reicht.</p></li>
-        <li class="step"><small>Schritt 2</small><h3>Wir richten den Assistenten ein</h3><p>Er kennt Ihre Zeiten und trägt Reservierungen in Ihr System ein. Oder er schickt sie Ihnen per Mail oder SMS.</p></li>
-        <li class="step"><small>Schritt 3</small><h3>Er geht ran, wenn Sie nicht können</h3><p>Über eine Rufumleitung, zum Beispiel nach 20 Sekunden. Gehen Sie selbst ran, merkt keiner etwas.</p></li>
+        <li class="step"><small>Schritt 1</small><h3>Wir lernen Ihren Betrieb kennen</h3><p>Öffnungszeiten, Regeln, häufige Fragen. Ein kurzes Gespräch reicht.</p></li>
+        <li class="step"><small>Schritt 2</small><h3>Wir richten den Assistenten ein</h3><p>Er kennt Ihre Zeiten und trägt Termine in Ihr System ein. Oder er schickt sie Ihnen per Mail.</p></li>
+        <li class="step"><small>Schritt 3</small><h3>Er geht ran, wenn Sie es wollen</h3><p>Sofort für alles, nach 30 Sekunden oder nur außerhalb der Öffnungszeiten. Gehen Sie selbst ran, merkt keiner etwas.</p></li>
         <li class="step"><small>Schritt 4</small><h3>Wir bleiben dran</h3><p>Neue Zeiten, Feiertage, neue Fragen: Sie sagen Bescheid, wir ändern es. Sie haben einen festen Ansprechpartner.</p></li>
       </ol>
     </div>
@@ -411,11 +430,12 @@
         <h2 data-r>Häufige Fragen.</h2>
       </div>
       <div class="qa" data-r>
-        <details><summary><span>Merken meine Gäste, dass sie mit einer KI sprechen?</span><i></i></summary><p>Ja, und das ist gewollt. Der Assistent sagt es gleich zu Beginn. Danach führt er ein normales Gespräch, in kurzen Sätzen und ohne Warteschleife.</p></details>
-        <details><summary><span>Muss ich meine Telefonnummer ändern?</span><i></i></summary><p>Nein. Ihre Nummer bleibt. Sie stellen nur eine Rufumleitung ein, zum Beispiel "bei Nichtmelden nach 20 Sekunden" oder "bei besetzt". Wir zeigen Ihnen, wie das geht.</p></details>
-        <details><summary><span>Was passiert bei Fragen, die der Assistent nicht beantworten kann?</span><i></i></summary><p>Er sagt das ehrlich und nimmt einen Rückrufwunsch mit Name und Nummer auf, oder er verbindet direkt mit Ihnen. Zu Allergien gibt er nie Auskunft, das bleibt bei Ihrem Team.</p></details>
-        <details><summary><span>Werden die Gespräche aufgezeichnet?</span><i></i></summary><p>Nein, es gibt keine Tonaufnahme. Welche Daten zur Reservierung gespeichert werden und wie lange, regeln wir mit Ihnen vorab in einem Vertrag zur Auftragsverarbeitung.</p></details>
-        <details><summary><span>Was kostet das nach dem Pilot?</span><i></i></summary><p>Einen festen Monatsbetrag, abhängig von der Größe Ihres Betriebs und davon, ob wir ein Buchungssystem anbinden. Monatlich kündbar. Wir besprechen das vor dem Pilot, ohne Überraschungen.</p></details>
+        <details><summary><span>Merken meine Anrufer, dass sie mit einer KI sprechen?</span><i></i></summary><p>Ja, und das ist gewollt. Der Assistent sagt es gleich zu Beginn. Danach führt er ein normales Gespräch, ohne Warteschleife.</p></details>
+        <details><summary><span>Muss ich meine Telefonnummer ändern?</span><i></i></summary><p>Nein. Ihre Nummer bleibt. Sie stellen eine Rufumleitung ein: sofort, nach 30 Sekunden oder nur außerhalb der Öffnungszeiten. Wir zeigen Ihnen, wie das geht.</p></details>
+        <details><summary><span>Was passiert bei Fragen, die der Assistent nicht beantworten kann?</span><i></i></summary><p>Er sagt das ehrlich und nimmt einen Rückrufwunsch mit Name und Nummer auf. Medizinische, rechtliche oder heikle Fragen beantwortet er nie selbst, die gehen an Ihr Team.</p></details>
+        <details><summary><span>Werden die Gespräche aufgezeichnet?</span><i></i></summary><p>Nein, es gibt keine Tonaufnahme. Welche Daten gespeichert werden und wie lange, regeln wir mit Ihnen vorab in einem Vertrag zur Auftragsverarbeitung.</p></details>
+        <details><summary><span>Wie persönlich ist das?</span><i></i></summary><p>Sie haben einen festen Ansprechpartner aus München. Wir richten den Assistenten gemeinsam mit Ihnen ein und ändern ihn, wann immer Sie wollen.</p></details>
+        <details><summary><span>Was kostet das nach dem Pilot?</span><i></i></summary><p>Einen festen Monatsbetrag mit Inklusivminuten, abhängig von Ihrem Betrieb. Monatlich kündbar. Wir besprechen das vor dem Pilot, ohne Überraschungen.</p></details>
       </div>
     </div>
   </section>
@@ -424,11 +444,16 @@
     <div class="wrap">
       <div class="contact" data-grow>
         <h2>Testen Sie es 4 Wochen kostenlos.</h2>
-        <p>Schreiben Sie uns kurz, wie Ihr Betrieb heißt und wann wir Sie erreichen. Wir melden uns innerhalb von einem Werktag.</p>
-        <div class="actions">
-          <a class="btn" href="mailto:juliusbartels@outlook.com?subject=Anfrage%20Isar%20Agents">E-Mail schreiben <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+        <p>Rufen Sie unseren Assistenten an oder schreiben Sie uns kurz, wie Ihr Betrieb heißt und wann wir Sie erreichen. Wir melden uns innerhalb von einem Werktag.</p>
+        <div class="person">
+          <span class="avatar" aria-hidden="true">JB</span>
+          <span><strong>Julius Bartels</strong>Ihr Ansprechpartner in München</span>
         </div>
-        <p class="who"><a href="mailto:juliusbartels@outlook.com?subject=Anfrage%20Isar%20Agents">juliusbartels@outlook.com</a><br>Julius Bartels, München</p>
+        <div class="actions">
+          <a class="btn" href="mailto:juliusbartels@isaragents.de?subject=Anfrage%20Isar%20Agents">E-Mail schreiben <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+          <a class="btn quiet" href="tel:DEMO-NUMMER"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3l1.500 4-2 1.200a9 9 0 0 0 4.300 4.300L13 10.500l4 1.500v3a2 2 0 0 1-2 2A13 13 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg> Assistent anrufen</a>
+        </div>
+        <p class="who"><a href="mailto:juliusbartels@isaragents.de?subject=Anfrage%20Isar%20Agents">juliusbartels@isaragents.de</a><br>Demo-Nummer: <a href="tel:DEMO-NUMMER">089 [Demo-Nummer]</a></p>
       </div>
     </div>
   </section>
@@ -438,7 +463,7 @@
       <h2>Impressum</h2>
       <p>Angaben gemäß § 5 DDG</p>
       <p>Julius Bartels, Isar Agents<br>Romanstraße 32<br>80639 München</p>
-      <p>E-Mail: juliusbartels@outlook.com</p>
+      <p>E-Mail: juliusbartels@isaragents.de</p>
     </div>
   </section>
 
@@ -446,7 +471,7 @@
     <div class="wrap">
       <h2>Datenschutz</h2>
       <h3>Verantwortlicher</h3>
-      <p>Julius Bartels, Anschrift siehe Impressum, E-Mail: <a href="mailto:juliusbartels@outlook.com">juliusbartels@outlook.com</a></p>
+      <p>Julius Bartels, Anschrift siehe Impressum, E-Mail: <a href="mailto:juliusbartels@isaragents.de">juliusbartels@isaragents.de</a></p>
 
       <h3>Hosting</h3>
       <p>Diese Website liegt bei GitHub Pages, einem Dienst der GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten, vor allem Ihre IP-Adresse, Datum und Uhrzeit des Abrufs und Angaben zu Ihrem Browser. Das ist nötig, um die Seite auszuliefern und sicher zu betreiben. Rechtsgrundlage ist unser berechtigtes Interesse an einer funktionierenden Website (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übertragen werden. GitHub gehört zu Microsoft und ist nach dem EU-US Data Privacy Framework zertifiziert. Mehr dazu in der Datenschutzerklärung von GitHub: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">docs.github.com</a>.</p>
@@ -505,13 +530,13 @@
 
   var top = $('#topbar'), copy = $('#heroCopy'), demo = $('#demo');
   var story = $('#story'), words = split(story, []);
-  var steps = $('#steps'), stepEls = steps.querySelectorAll('.step');
+  var lists = Array.prototype.slice.call(document.querySelectorAll('.steps'));
   var grow = document.querySelectorAll('[data-grow]');
 
   function onScroll() {
     var y = scrollY, vh = innerHeight;
     top.classList.toggle('stuck', y > 16);
-    if (reduce) { stepEls.forEach(function (el) { el.classList.add('on'); }); steps.style.setProperty('--p', 1); return; }
+    if (reduce) { lists.forEach(function (l) { l.style.setProperty('--p', 1); l.querySelectorAll('.step').forEach(function (el) { el.classList.add('on'); }); }); return; }
 
     /* Kopfbereich: Text gleitet langsamer weg, das Gespräch kommt entgegen */
     if (wide.matches) {
@@ -528,11 +553,13 @@
     var p = clamp((vh * .88 - r.top) / (r.height + vh * .42)) * (words.length + 3);
     for (var i = 0; i < words.length; i++) words[i].style.opacity = Math.max(.14, Math.min(1, p - i));
 
-    /* Ablauf: Linie läuft mit */
-    var s = steps.getBoundingClientRect();
-    var sp = wide.matches ? clamp((vh * .82 - s.top) / (vh * .5)) : clamp((vh * .62 - s.top) / s.height);
-    steps.style.setProperty('--p', sp.toFixed(3));
-    stepEls.forEach(function (el, i) { el.classList.toggle('on', sp * stepEls.length > i + .12); });
+    /* Abläufe: Linie läuft mit, Schritte erscheinen nacheinander */
+    lists.forEach(function (l) {
+      var s = l.getBoundingClientRect(), els = l.querySelectorAll('.step');
+      var sp = clamp((vh * .7 - s.top) / s.height);
+      l.style.setProperty('--p', sp.toFixed(3));
+      els.forEach(function (el, i) { el.classList.toggle('on', sp * els.length > i + .05); });
+    });
 
     /* Blöcke wachsen beim Hereinscrollen */
     grow.forEach(function (el) {
@@ -550,50 +577,6 @@
   var qs = document.querySelectorAll('.qa details');
   qs.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) qs.forEach(function (o) { if (o !== d) o.open = false; }); }); });
 
-  /* Beispiel-Gespräch: Zeile für Zeile, Wort für Wort */
-  var lines = Array.prototype.slice.call(document.querySelectorAll('#lines .line'));
-  var lineWords = lines.map(function (l) { return split(l.querySelector('p'), []); });
-  var done = $('#done'), bars = $('#bars'), timer = $('#timer');
-  if (reduce) { $('#replay').hidden = true; timer.textContent = '00:24'; return; }
-
-  var run = 0, visible = false, secs = 0, clock = null;
-  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-  function setTime() { timer.textContent = '00:' + String(secs).padStart(2, '0'); }
-  function reset() {
-    lines.forEach(function (l) { l.classList.add('wait'); });
-    lineWords.forEach(function (ws) { ws.forEach(function (w) { w.classList.remove('say'); }); });
-    done.classList.add('wait'); bars.classList.remove('on');
-    secs = 0; setTime(); clearInterval(clock);
-  }
-  async function play() {
-    var me = ++run;
-    reset();
-    clock = setInterval(function () { if (secs < 59) { secs++; setTime(); } }, 1000);
-    await sleep(600);
-    for (var i = 0; i < lines.length; i++) {
-      if (me !== run) return;
-      lines[i].classList.remove('wait'); bars.classList.add('on');
-      var slow = lines[i].classList.contains('guest') ? 140 : 115;
-      for (var k = 0; k < lineWords[i].length; k++) {
-        if (me !== run) return;
-        lineWords[i][k].classList.add('say');
-        await sleep(slow);
-      }
-      bars.classList.remove('on');
-      await sleep(620);
-    }
-    if (me !== run) return;
-    done.classList.remove('wait'); clearInterval(clock);
-    await sleep(7000);
-    if (me === run && visible) play();
-  }
-  reset();
-  var started = false;
-  new IntersectionObserver(function (es) {
-    visible = es[0].isIntersecting;
-    if (visible && !started) { started = true; play(); }
-  }, { threshold: .3 }).observe(demo);
-  $('#replay').addEventListener('click', play);
 })();
 </script>
 </body>
