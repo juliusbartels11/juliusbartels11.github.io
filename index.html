@@ -104,7 +104,8 @@
   @keyframes rise { to { opacity: 1; transform: none; } }
 
   /* ---------- Beispiel-Gespräch ---------- */
-  .demo { position: relative; z-index: 1; max-width: 700px; margin: 56px auto 0; text-align: left; color: var(--ink); will-change: transform; }
+  .hero { padding-bottom: 84px; }
+  .demo { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; text-align: left; color: var(--ink); will-change: transform; }
   .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; }
   .panel-top { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: .86rem; }
   .live { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; white-space: nowrap; }
@@ -336,8 +337,8 @@
         <p class="lead rise" style="--i:2">Unser Assistent geht ran, wenn Ihr Team keine Hand frei hat. Er nimmt Anliegen und Termine auf und beantwortet die üblichen Fragen.</p>
         <div class="actions rise" style="--i:3">
           <a class="btn" data-demo href="tel:DEMO-NUMMER"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3l1.500 4-2 1.200a9 9 0 0 0 4.300 4.300L13 10.500l4 1.500v3a2 2 0 0 1-2 2A13 13 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg> Jetzt anrufen und testen</a>
-          <a class="btn" data-nodemo href="#kontakt">Kostenlos testen <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-          <a class="btn quiet" href="#kontakt">Kontakt aufnehmen</a>
+          <a class="btn" data-nodemo href="#kontakt">Erstgespräch vereinbaren <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+          <a class="btn quiet" href="#anruf">So läuft ein Anruf</a>
         </div>
         <p class="demo-no rise" data-demo style="--i:4">Demo-Nummer: <a href="tel:DEMO-NUMMER">089 [Demo-Nummer]</a> · rund um die Uhr</p>
         <ul class="chips rise" style="--i:5">
@@ -346,31 +347,13 @@
           <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.500l3.2 3L13 4.5"/></svg>Monatlich kündbar</li>
         </ul>
       </div>
-
-      <div class="demo rise" style="--i:6" id="demo">
-        <div class="panel flow-panel">
-          <div class="panel-top">
-            <span class="live"><i></i>So läuft ein Anruf</span>
-            <span class="name">Beispiel</span>
-          </div>
-          <ol class="steps flow">
-            <li class="step"><small>14:32 Uhr</small><h3>Ein Kunde ruft an</h3><p>Ihr Team ist gerade beschäftigt. Früher wäre das ein verpasster Anruf gewesen.</p></li>
-            <li class="step"><small>Nach 2 Sekunden</small><h3>Ihr Assistent geht ran</h3><p class="quote">"Guten Tag, Muster und Partner. Sie sprechen mit unserer KI-Assistenz. Wie kann ich helfen?"</p></li>
-            <li class="step"><small>Im Gespräch</small><h3>Er nimmt das Anliegen auf</h3><p>Name, Rückrufnummer und worum es geht. Am Ende liest er alles noch einmal vor.</p></li>
-            <li class="step"><small>Direkt danach</small><h3>Termin eingetragen, Notiz bei Ihnen</h3><p>Sie bekommen eine kurze, sortierte Mail. Kein Zettel, nichts geht verloren.</p>
-              <div class="mailnote"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="2"/><path d="M3.500 6l6.500 5 6.500-5"/></svg><span><strong>Rückruf: Frau Huber</strong>möchte einen Termin nächste Woche</span></div></li>
-            <li class="step"><small>Ganz wie Sie wollen</small><h3>Sie entscheiden, wann er rangeht</h3><p>Wir richten ihn so ein, wie es zu Ihnen passt. Persönlich, mit festem Ansprechpartner.</p>
-              <ul class="modes"><li>Sofort, für alles</li><li>Nur außerhalb der Öffnungszeiten</li><li>Wenn nach 30 Sekunden keiner abnimmt</li></ul></li>
-          </ol>
-        </div>
-      </div>
     </div>
   </div>
 
   <section aria-label="Auf einen Blick">
     <div class="wrap">
       <div class="facts">
-        <div class="fact" data-r style="--i:0"><strong>4 Wochen kostenlos</strong><span>Der Pilot läuft im echten Betrieb.</span></div>
+        <div class="fact" data-r style="--i:0"><strong>Persönlich eingerichtet</strong><span>Mit festem Ansprechpartner aus München.</span></div>
         <div class="fact" data-r style="--i:1"><strong>Ihre Nummer bleibt</strong><span>Es reicht eine Rufumleitung.</span></div>
         <div class="fact" data-r style="--i:2"><strong>Deutsch und Englisch</strong><span>Je nachdem, wie der Anrufer spricht.</span></div>
         <div class="fact" data-r style="--i:3"><strong>Kein Aufwand</strong><span>Wir richten alles für Sie ein.</span></div>
@@ -384,6 +367,28 @@
     </div>
   </section>
 
+  <section class="sec" id="anruf" style="padding-top:0">
+    <div class="wrap">
+      <div class="demo" data-r id="demo">
+        <div class="panel flow-panel">
+          <div class="panel-top">
+            <span class="live"><i></i>So läuft ein Anruf</span>
+            <span class="name">Beispiel</span>
+          </div>
+          <ol class="steps flow">
+            <li class="step"><small>14:32 Uhr</small><h3>Ein Kunde ruft an</h3><p>Ihr Team ist gerade beschäftigt. Früher wäre das ein verpasster Anruf gewesen.</p></li>
+            <li class="step"><small>Nach 2 Sekunden</small><h3>Ihr Assistent geht ran</h3><p class="quote">"Guten Tag, Muster und Partner. Sie sprechen mit unserer KI-Assistenz. Wie kann ich helfen?"</p></li>
+            <li class="step"><small>Im Gespräch</small><h3>Er nimmt das Anliegen auf</h3><p>Name, Rückrufnummer und worum es geht. Am Ende liest er alles noch einmal vor.</p></li>
+            <li class="step"><small>Direkt danach</small><h3>Das Anliegen landet bei Ihnen</h3><p>Sie bekommen eine kurze, sortierte Mail und rufen zurück. Auf Wunsch binden wir Ihren Terminkalender an.</p>
+              <div class="mailnote"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="2"/><path d="M3.500 6l6.500 5 6.500-5"/></svg><span><strong>Rückruf: Frau Huber</strong>möchte einen Termin nächste Woche</span></div></li>
+            <li class="step"><small>Ganz wie Sie wollen</small><h3>Sie entscheiden, wann er rangeht</h3><p>Wir richten ihn so ein, wie es zu Ihnen passt. Persönlich, mit festem Ansprechpartner.</p>
+              <ul class="modes"><li>Sofort, für alles</li><li>Nur außerhalb der Öffnungszeiten</li><li>Wenn nach 30 Sekunden keiner abnimmt</li></ul></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="leistung" style="padding-top:0">
     <div class="wrap split">
       <div class="split-head">
@@ -393,7 +398,7 @@
       </div>
       <div>
         <ol class="rows">
-          <li class="row" data-r><span class="n">01</span><h3 class="tx">Termine und Reservierungen</h3><p class="tx">Er nimmt Wünsche auf und trägt sie ein, oder schickt sie Ihnen.</p></li>
+          <li class="row" data-r><span class="n">01</span><h3 class="tx">Termine und Reservierungen</h3><p class="tx">Er nimmt Terminwünsche auf und schickt sie Ihnen. Auf Wunsch trägt er sie direkt ein.</p></li>
           <li class="row" data-r><span class="n">02</span><h3 class="tx">Öffnungszeiten und Anfahrt</h3><p class="tx">Wann Sie offen haben und wie man zu Ihnen kommt.</p></li>
           <li class="row" data-r><span class="n">03</span><h3 class="tx">Häufige Fragen</h3><p class="tx">Sie geben die Antworten vor. Etwa zu Preisen, Unterlagen oder Parkplätzen.</p></li>
           <li class="row" data-r><span class="n">04</span><h3 class="tx">Rückrufwünsche</h3><p class="tx">Er nimmt Name und Nummer auf und gibt sie an Sie weiter.</p></li>
@@ -402,7 +407,7 @@
         </ol>
         <div class="note" data-r>
           <strong>Alles andere geht an Ihr Team.</strong>
-          <p>Sonderfälle, Beschwerden, medizinische oder rechtliche Fragen: Der Assistent nimmt Name und Nummer auf. Er rät nicht und erfindet nichts.</p>
+          <p>Sonderfälle, Beschwerden, medizinische oder rechtliche Fragen: Der Assistent nimmt Name und Nummer auf. Bei unklaren Fragen nimmt er einen Rückrufwunsch auf.</p>
         </div>
       </div>
     </div>
@@ -433,7 +438,7 @@
       <div class="pilot" data-grow>
         <span class="kicker">Pilot</span>
         <h2>4 Wochen kostenlos testen.</h2>
-        <p>Wir starten gerade mit den ersten Betrieben in München. Wir richten alles ein, und Sie testen den Assistenten 4 Wochen im echten Betrieb. Danach entscheiden Sie. Es gibt keine Mindestlaufzeit.</p>
+        <p>Wir starten gerade mit den ersten Betrieben in München. Wir richten alles ein, und Sie testen den Assistenten 4 Wochen im echten Betrieb. Danach entscheiden Sie. Der Test endet automatisch, weiter geht es nur, wenn Sie zustimmen.</p>
         <p>Vorher zeigen wir Ihnen gern eine Demo, in der Sie mit Ihrem eigenen Assistenten sprechen.</p>
         <div class="actions">
           <a class="btn" href="#kontakt">Kostenlos testen <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
@@ -552,7 +557,7 @@
     return out;
   }
 
-  var top = $('#topbar'), copy = $('#heroCopy'), demo = $('#demo');
+  var top = $('#topbar'), copy = $('#heroCopy');
   var story = $('#story'), words = split(story, []);
   var lists = Array.prototype.slice.call(document.querySelectorAll('.steps'));
   var grow = document.querySelectorAll('[data-grow]');
@@ -571,8 +576,7 @@
       copy.style.transform = 'translate3d(0,' + (y * .16).toFixed(1) + 'px,0) scale(' + (1 - h * .05).toFixed(4) + ')';
       copy.style.opacity = o.toFixed(3);
       copy.style.pointerEvents = o < .2 ? 'none' : '';
-      demo.style.translate = '0 ' + (-h * 46).toFixed(1) + 'px';
-    } else { copy.style.transform = ''; copy.style.opacity = ''; copy.style.pointerEvents = ''; demo.style.translate = ''; }
+    } else { copy.style.transform = ''; copy.style.opacity = ''; copy.style.pointerEvents = ''; }
 
     /* Großer Satz füllt sich */
     var r = story.getBoundingClientRect();
