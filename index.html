@@ -1,292 +1,145 @@
 <!doctype html>
-<html lang="de" class="no-demo">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Isar Agents: KI-Telefonassistenz aus München</title>
-<meta name="description" content="Isar Agents aus München: Ein KI-Telefonassistent geht ran, wenn Ihr Team keine Hand frei hat. Er nimmt Anliegen und Termine auf, beantwortet Fragen und gibt alles andere an Sie weiter. Persönlich eingerichtet, 4 Wochen kostenlos.">
-<meta name="theme-color" content="#0090F5">
+<meta name="description" content="Ein Telefonassistent für kleine Betriebe aus München. Er geht ran, wenn Sie keine Hand frei haben, nimmt Anliegen und Terminwünsche auf und schickt Ihnen alles per Mail. Hören Sie selbst: 089 37040253.">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://isaragents.de/">
 <meta property="og:title" content="Isar Agents: KI-Telefonassistenz aus München">
-<meta property="og:description" content="Kein Anruf geht mehr verloren. Unser Assistent geht ran, wenn Ihr Team keine Hand frei hat.">
+<meta property="og:description" content="Wir gehen für Sie ans Telefon, wenn Sie keine Hand frei haben. Rufen Sie die Demo an: 089 37040253.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230099FF'/%3E%3Cpath d='M6 20c4-6 8 6 12 0s6-4 8-2' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <style>
-  /* Zwei ruhige Farben (Himmelblau, Wolkenweiß) und eine laute (Rot). Dunkelblau ersetzt nur Schwarz. */
+  @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/plex-sans-400.woff2') format('woff2'); }
+  @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/plex-sans-600.woff2') format('woff2'); }
+  @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/plex-sans-700.woff2') format('woff2'); }
   :root {
-    --sky: #0099FF;
-    --sky-deep: #0086EA;
-    --red: #EC3209;
-    --white: #FDFDFE;
-
-    --bg: #FDFDFE;
-    --soft: #EEF6FD;
-    --surface: #FFFFFF;
-    --ink: #08233C;
-    --muted: #56687A;
-    --faint: #C9D4DE;
-    --line: #E2E9EF;
-    --nav-bg: rgba(253,253,254,.78);
-    --shadow: 0 1px 2px rgba(8,35,60,.04), 0 24px 60px -24px rgba(8,35,60,.28);
-
-    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --ease: cubic-bezier(.22,.8,.2,1);
+    --brand: #0099FF;
+    --accent: #0070C9;
+    --accent-dark: #005BA3;
+    --ink: #13212E;
+    --muted: #55636F;
+    --line: #DFE4E8;
+    --soft: #F4F6F8;
+    --bg: #FFFFFF;
+    --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #05131F;
-      --soft: #0A2033;
-      --surface: #0C2235;
-      --ink: #F1F6FA;
-      --muted: #9DB0C2;
-      --faint: #34495D;
-      --line: #183046;
-      --nav-bg: rgba(5,19,31,.78);
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 24px 60px -24px rgba(0,0,0,.7);
-    }
-  }
-
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--bg); line-height: 1.55; font-size: 17px; overflow-x: clip; -webkit-font-smoothing: antialiased; }
-  a { color: inherit; }
-  h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
-  ::selection { background: var(--sky); color: #fff; }
-  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 6px; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
-  [id] { scroll-margin-top: 84px; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--bg); font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+  .narrow > * { max-width: 720px; }
+  [id] { scroll-margin-top: 72px; }
 
-  /* ---------- Kopfleiste ---------- */
-  .top { position: fixed; z-index: 50; inset: 0 0 auto 0; color: #fff; --mark-bg: #fff; --mark-fg: var(--sky); border-bottom: 1px solid transparent; transition: background .45s var(--ease), color .45s var(--ease), border-color .45s var(--ease); }
-  .top.stuck { color: var(--ink); --mark-bg: var(--sky); --mark-fg: #fff; background: var(--nav-bg); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); border-bottom-color: var(--line); }
-  .top .wrap { height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.04rem; letter-spacing: -.015em; text-decoration: none; white-space: nowrap; }
-  .logo svg { width: 28px; height: 28px; flex: none; }
-  .logo rect { fill: var(--mark-bg); transition: fill .45s var(--ease); }
-  .logo path { stroke: var(--mark-fg); transition: stroke .45s var(--ease); }
-  .top nav { display: flex; align-items: center; gap: 28px; }
-  .top nav a.link { position: relative; text-decoration: none; font-size: .92rem; font-weight: 500; opacity: .86; padding: 6px 0; transition: opacity .25s; }
-  .top nav a.link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease); }
-  .top nav a.link:hover { opacity: 1; }
-  .top nav a.link:hover::after { transform: scaleX(1); transform-origin: left; }
-  @media (max-width: 760px) { .top nav a.link { display: none; } }
+  /* Kopfleiste */
+  .top { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 62px; }
+  .logo { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
+  .logo svg { width: 32px; height: 32px; flex: none; }
+  .top nav { display: flex; align-items: center; gap: 24px; font-size: .95rem; }
+  .top nav a.link { color: var(--ink); text-decoration: none; }
+  .top nav a.link:hover { text-decoration: underline; }
+  @media (max-width: 820px) { .top nav a.link { display: none; } }
 
-  /* ---------- Knöpfe ---------- */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 14px; background: var(--red); color: #fff; font: inherit; font-weight: 600; font-size: 1.02rem; letter-spacing: -.01em; text-decoration: none; border: 0; cursor: pointer; box-shadow: 0 10px 24px -12px rgba(236,50,9,.7); transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .25s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-  .btn svg { width: 17px; height: 17px; transition: transform .45s var(--ease); }
-  .btn:active { transform: scale(.97); transition-duration: .1s; }
-  .btn.small { min-height: 38px; padding: 0 16px; border-radius: 10px; font-size: .9rem; box-shadow: none; }
-  .btn.quiet { background: rgba(255,255,255,.16); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.45); }
-  @media (hover: hover) {
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 18px 32px -14px rgba(236,50,9,.8); }
-    .btn:hover svg { transform: translateX(4px); }
-    .btn:active { transform: translateY(0) scale(.97); }
-    .btn.quiet:hover { background: rgba(255,255,255,.26); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); }
-    .btn.small:hover { box-shadow: 0 10px 20px -10px rgba(236,50,9,.7); }
-  }
+  /* Knöpfe */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 8px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; font-size: 1rem; text-decoration: none; border: 2px solid var(--accent); cursor: pointer; }
+  .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .btn.line { background: var(--bg); color: var(--accent); }
+  .btn.line:hover { background: var(--soft); }
+  .btn.small { min-height: 40px; padding: 0 14px; font-size: .92rem; }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  @media (max-width: 520px) { .actions .btn { flex: 1 1 100%; } }
 
-  /* ---------- Kopfbereich: Himmel ---------- */
-  .hero { position: relative; color: #fff; text-align: center; padding: 124px 0 0; background: linear-gradient(180deg, #0086EA 0%, var(--sky) 34%, #53B8FF 62%, #BFE4FF 84%, var(--bg) 100%); }
-  @media (prefers-color-scheme: dark) { .hero { background: linear-gradient(180deg, #0086EA 0%, var(--sky) 36%, #0B6FB8 66%, #093A60 86%, var(--bg) 100%); } }
-  .eyebrow { display: inline-block; font-size: .9rem; font-weight: 600; letter-spacing: .01em; opacity: .92; }
-  h1 { margin: 16px auto 20px; max-width: 11em; font-size: clamp(2.75rem, 11.5vw, 5.75rem); line-height: 1; letter-spacing: -.045em; font-weight: 700; text-wrap: balance; }
-  .lead { max-width: 30em; margin: 0 auto; font-size: clamp(1.1rem, 2.7vw, 1.32rem); line-height: 1.45; font-weight: 500; letter-spacing: -.01em; text-wrap: pretty; }
-  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
-  .chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-top: 26px; font-size: .93rem; font-weight: 500; }
-  .chips li { display: flex; align-items: center; gap: 7px; }
-  .chips svg { width: 15px; height: 15px; flex: none; }
-  @media (max-width: 520px) { .hero .actions .btn { flex: 1 1 100%; } }
-  @media (min-width: 980px) { .hero { padding-top: 168px; } }
+  /* Kopfbereich */
+  .hero { padding: 64px 0 56px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: clamp(2.2rem, 6.4vw, 3.6rem); line-height: 1.08; letter-spacing: -.03em; font-weight: 700; max-width: 15em; }
+  .lead { margin-top: 20px; font-size: clamp(1.1rem, 2.4vw, 1.3rem); line-height: 1.5; color: var(--ink); max-width: 34em; }
+  .hint { margin-top: 18px; color: var(--muted); font-size: 1rem; max-width: 36em; }
+  @media (min-width: 900px) { .hero { padding: 96px 0 80px; } }
 
-  .js .rise { opacity: 0; transform: translateY(22px); animation: rise 1s var(--ease) forwards; animation-delay: calc(var(--i, 0) * 90ms + 60ms); }
-  @keyframes rise { to { opacity: 1; transform: none; } }
+  /* Abschnitte */
+  .sec { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 900px) { .sec { padding: 88px 0; } }
+  h2 { font-size: clamp(1.7rem, 4.4vw, 2.4rem); line-height: 1.15; letter-spacing: -.02em; font-weight: 700; max-width: 22em; }
+  .intro { margin-top: 14px; color: var(--muted); max-width: 36em; }
+  h3 { font-size: 1.15rem; line-height: 1.3; font-weight: 700; }
 
-  /* ---------- Beispiel-Gespräch ---------- */
-  .hero { padding-bottom: 84px; }
-  .demo { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; text-align: left; color: var(--ink); will-change: transform; }
-  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; }
-  .panel-top { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: .86rem; }
-  .live { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; white-space: nowrap; }
-  .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: blink 1.5s infinite; }
-  @keyframes blink { 50% { opacity: .25; } }
-  .panel-top .name { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .panel-top .gap { flex: 1; }
-  .bars { display: flex; align-items: center; gap: 3px; height: 18px; color: var(--faint); transition: color .3s; }
-  .bars b { width: 3px; height: 100%; border-radius: 2px; background: currentColor; transform: scaleY(.2); transition: transform .3s var(--ease); }
-  .bars.on { color: var(--sky); }
-  .bars.on b { animation: talk .9s ease-in-out infinite; animation-delay: calc(var(--n) * -170ms); }
-  @keyframes talk { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
-  .timer { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 500; }
-  .lines { padding: 8px 18px 6px; }
-  .line { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 11px 0; border-top: 1px solid var(--line); transition: opacity .5s var(--ease); }
-  .line:first-child { border-top: 0; }
-  .line .who { font-size: .74rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
-  .line.bot .who { color: var(--sky); }
-  .line p { font-size: 1.02rem; line-height: 1.45; letter-spacing: -.005em; }
-  @media (min-width: 620px) { .line { grid-template-columns: 104px 1fr; gap: 16px; padding: 13px 0; } .lines { padding: 10px 24px 8px; } .panel-top { padding: 15px 24px; } }
-  .js .line.wait { opacity: .0; }
-  .js .line .w { opacity: .0; transition: opacity .35s ease; }
-  .js .line .w.say { opacity: 1; }
-  .done { display: flex; align-items: center; gap: 12px; margin: 4px 12px 12px; padding: 13px 14px; border-radius: 14px; background: var(--soft); transition: opacity .6s var(--ease), transform .6s var(--ease); }
-  .js .done.wait { opacity: 0; transform: translateY(8px) scale(.98); }
-  .done .tick { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--red); display: grid; place-items: center; }
-  .done .tick svg { width: 16px; height: 16px; }
-  .done .tick path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .5s .25s var(--ease); }
-  .js .done.wait .tick path { stroke-dashoffset: 1; transition: none; }
-  .done strong { display: block; font-size: .96rem; letter-spacing: -.01em; line-height: 1.25; }
-  .done span { font-size: .86rem; color: var(--muted); }
-  @media (min-width: 620px) { .done { margin: 4px 18px 18px; padding: 14px 16px; } }
-  .replay { display: flex; align-items: center; gap: 8px; margin: 16px auto 0; background: none; border: 0; color: var(--muted); font: inherit; font-size: .88rem; font-weight: 500; cursor: pointer; padding: 8px 12px; border-radius: 10px; transition: color .25s, background .25s; }
-  .replay svg { width: 15px; height: 15px; transition: transform .5s var(--ease); }
-  @media (hover: hover) { .replay:hover { color: var(--ink); background: var(--soft); } .replay:hover svg { transform: rotate(-180deg); } }
+  /* Beispielgespräch */
+  .talk { margin-top: 36px; display: grid; gap: 28px; }
+  @media (min-width: 900px) { .talk { grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: start; } }
+  .call { border: 1px solid var(--line); border-radius: 10px; }
+  .call-head { padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: .95rem; color: var(--muted); }
+  .call-head strong { color: var(--ink); }
+  .call ol { list-style: none; padding: 6px 20px 10px; }
+  .call li { padding: 12px 0; border-top: 1px solid var(--line); }
+  .call li:first-child { border-top: 0; }
+  .call .who { display: block; font-size: .88rem; font-weight: 700; color: var(--muted); }
+  .call .bot .who { color: var(--accent); }
+  .call li p { margin-top: 2px; }
+  .mail { border: 1px solid var(--line); border-radius: 10px; background: var(--soft); padding: 20px; }
+  .mail .label { font-size: .9rem; color: var(--muted); }
+  .mail h3 { margin-top: 6px; }
+  .mail dl { margin: 14px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: .97rem; }
+  .mail dt { color: var(--muted); }
+  .mail dd { margin: 0; }
+  .mail p { margin-top: 14px; font-size: .95rem; color: var(--muted); }
+  .small-note { margin-top: 14px; font-size: .92rem; color: var(--muted); }
 
-  /* ---------- Abschnitte ---------- */
-  .sec { padding: 96px 0; }
-  @media (min-width: 980px) { .sec { padding: 150px 0; } }
-  .kicker { display: block; font-size: .88rem; font-weight: 600; color: var(--sky); margin-bottom: 14px; letter-spacing: -.005em; }
-  h2 { font-size: clamp(2.1rem, 7vw, 3.75rem); line-height: 1.03; letter-spacing: -.04em; font-weight: 700; text-wrap: balance; }
-  .sub { color: var(--muted); font-size: clamp(1.08rem, 2.4vw, 1.25rem); line-height: 1.45; max-width: 30em; margin-top: 18px; letter-spacing: -.01em; text-wrap: pretty; }
+  /* Listen in Spalten */
+  .grid { margin-top: 36px; display: grid; gap: 0 40px; border-top: 1px solid var(--line); }
+  @media (min-width: 760px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .item { padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .item p { margin-top: 6px; color: var(--muted); }
+  .box { margin-top: 28px; padding: 22px; border-radius: 10px; background: var(--soft); }
+  .box p { margin-top: 6px; color: var(--muted); }
 
-  .js [data-r] { opacity: 0; transform: translateY(26px) scale(.985); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
-  .js [data-r].in { opacity: 1; transform: none; }
+  /* Wann er rangeht */
+  .modes { margin-top: 32px; display: grid; gap: 16px; }
+  @media (min-width: 760px) { .modes { grid-template-columns: repeat(3, 1fr); } }
+  .mode { border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+  .mode p { margin-top: 6px; color: var(--muted); font-size: 1rem; }
 
-  /* ---------- Auf einen Blick ---------- */
-  .facts { display: grid; grid-template-columns: 1fr 1fr; margin-top: 72px; border-top: 1px solid var(--line); }
-  .fact { padding: 26px 0 28px; border-bottom: 1px solid var(--line); }
-  .fact:nth-child(odd) { padding-right: 16px; }
-  .fact:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }
-  .fact strong { display: block; font-size: clamp(1.25rem, 4.6vw, 1.6rem); line-height: 1.12; letter-spacing: -.03em; font-weight: 700; }
-  .fact span { display: block; color: var(--muted); font-size: .95rem; line-height: 1.4; margin-top: 6px; }
-  @media (min-width: 860px) {
-    .facts { grid-template-columns: repeat(4, 1fr); margin-top: 110px; }
-    .fact, .fact:nth-child(odd), .fact:nth-child(even) { padding: 32px 26px 34px; border-left: 1px solid var(--line); }
-    .fact:first-child { border-left: 0; padding-left: 0; }
-  }
+  /* Schritte */
+  .steps { list-style: none; margin-top: 36px; display: grid; gap: 28px; counter-reset: s; }
+  @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--accent); color: var(--accent); font-weight: 700; margin-bottom: 12px; }
+  .steps p { margin-top: 6px; color: var(--muted); }
 
-  /* ---------- Großer Satz ---------- */
-  .story { font-size: clamp(1.9rem, 6.6vw, 3.9rem); line-height: 1.1; letter-spacing: -.04em; font-weight: 700; max-width: 17em; text-wrap: pretty; word-spacing: .07em; }
-  .story .w { transition: opacity .3s linear; }
-  .story .hl { color: var(--sky); }
+  /* Preis */
+  .price { margin-top: 32px; display: grid; gap: 0; border: 1px solid var(--line); border-radius: 10px; }
+  @media (min-width: 760px) { .price { grid-template-columns: repeat(3, 1fr); } }
+  .price div { padding: 22px; border-top: 1px solid var(--line); }
+  .price div:first-child { border-top: 0; }
+  @media (min-width: 760px) { .price div { border-top: 0; border-left: 1px solid var(--line); } .price div:first-child { border-left: 0; } }
+  .price strong { display: block; font-size: 1.5rem; letter-spacing: -.02em; }
+  .price span { color: var(--muted); font-size: 1rem; }
 
-  /* ---------- Leistungen als Liste ---------- */
-  .split { display: grid; gap: 44px; }
-  @media (min-width: 980px) { .split { grid-template-columns: .85fr 1.15fr; gap: 80px; } .split-head { position: sticky; top: 120px; align-self: start; } }
-  .rows { list-style: none; border-bottom: 1px solid var(--line); }
-  .row { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 0 8px; padding: 24px 0; border-top: 1px solid var(--line); }
-  .row::before { content: ""; position: absolute; inset: 0 -16px; border-radius: 16px; background: var(--soft); opacity: 0; transform: scale(.985); transition: opacity .45s var(--ease), transform .45s var(--ease); pointer-events: none; }
-  .row > * { position: relative; }
-  .row .n { font-size: .86rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 5px; transition: color .35s; }
-  .row h3 { font-size: 1.3rem; letter-spacing: -.025em; line-height: 1.2; font-weight: 700; }
-  .row p { grid-column: 2; color: var(--muted); margin-top: 5px; max-width: 30em; }
-  .row .tx { transition: transform .55s var(--ease); }
-  @media (hover: hover) {
-    .row:hover::before { opacity: 1; transform: none; }
-    .row:hover .n { color: var(--sky); }
-    .row:hover .tx { transform: translateX(8px); }
-  }
-  .note { margin-top: 28px; padding: 22px 22px; border-radius: 18px; background: var(--soft); }
-  .note strong { display: block; font-size: 1.1rem; letter-spacing: -.02em; }
-  .note p { color: var(--muted); margin-top: 4px; }
-
-  /* ---------- Ablauf ---------- */
-  .steps { position: relative; list-style: none; margin-top: 56px; padding-left: 38px; }
-  .steps::before, .steps::after { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; background: var(--line); }
-  .steps::after { background: var(--sky); transform-origin: top; transform: scaleY(var(--p, 0)); }
-  .step { position: relative; padding-bottom: 38px; }
-  .step:last-child { padding-bottom: 0; }
-  .step::before { content: ""; position: absolute; z-index: 1; left: -38px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 2px var(--faint); transition: background .5s var(--ease), box-shadow .5s var(--ease), transform .5s var(--ease); }
-  .step.on::before { background: var(--sky); box-shadow: 0 0 0 5px color-mix(in srgb, var(--sky) 18%, transparent); transform: scale(1.1); }
-  .step small { display: block; font-size: .82rem; font-weight: 600; color: var(--muted); letter-spacing: .01em; transition: color .5s; }
-  .step.on small { color: var(--sky); }
-  .step h3 { font-size: 1.28rem; letter-spacing: -.025em; line-height: 1.2; margin-top: 6px; font-weight: 700; }
-  .step p { color: var(--muted); margin-top: 8px; max-width: 30em; }
-  .js .step h3, .js .step p { opacity: .32; transition: opacity .7s var(--ease); }
-  .js .step.on h3, .js .step.on p { opacity: 1; }
-  .js .step h3, .js .step p, .js .step .mailnote, .js .step .modes { transform: translateY(10px); }
-  .js .step.on h3, .js .step.on p, .js .step.on .mailnote, .js .step.on .modes { transform: none; }
-  .js .step .mailnote, .js .step .modes { opacity: .32; transition: opacity .7s var(--ease), transform .7s var(--ease); }
-  .js .step.on .mailnote, .js .step.on .modes { opacity: 1; }
-  .js .step h3, .js .step p { transition: opacity .7s var(--ease), transform .7s var(--ease); }
-  @media (min-width: 980px) { #steps { max-width: 760px; margin-left: 0; } #steps .step { padding-bottom: 56px; } }
-
-  /* Demo-Nummer: solange <html class="no-demo">, sind alle Stellen mit data-demo versteckt.
-     Wenn die Nummer da ist: DEMO-NUMMER und [Demo-Nummer] ersetzen, "no-demo" entfernen. */
-  .no-demo [data-demo] { display: none !important; }
-  html:not(.no-demo) [data-nodemo] { display: none !important; }
-
-  /* ---------- Ablauf im Apple-Stil: ein Schritt nach dem anderen ---------- */
-  .stage { position: relative; height: 340vh; margin-top: 24px; }
-  .stage-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-  .bigsteps { list-style: none; position: relative; will-change: transform; }
-  .bs { padding: 7vh 0; transform-origin: left center; will-change: opacity, transform; }
-  .bs small { display: block; font-size: 1rem; font-weight: 700; color: var(--sky); letter-spacing: -.005em; }
-  .bs h3 { font-size: clamp(2.3rem, 7.4vw, 5rem); line-height: 1.02; letter-spacing: -.045em; font-weight: 700; margin-top: 10px; max-width: 13em; text-wrap: balance; }
-  .bs p { color: var(--muted); font-size: clamp(1.1rem, 2.4vw, 1.4rem); line-height: 1.45; max-width: 28em; margin-top: 16px; text-wrap: pretty; }
-  .no-pin .stage { height: auto; }
-  .no-pin .stage-pin { position: static; height: auto; overflow: visible; }
-  .no-pin .bs { opacity: 1 !important; transform: none !important; }
-
-  /* ---------- Anrufablauf im Kopfbereich ---------- */
-  .demo-no { margin-top: 14px; font-size: .95rem; font-weight: 500; opacity: .95; }
-  .demo-no a { font-weight: 700; text-underline-offset: 4px; }
-  .flow-panel { padding-bottom: 8px; }
-  .steps.flow { margin: 24px 22px 18px; }
-  .steps.flow .step { padding-bottom: 30px; }
-  .steps.flow .step:last-child { padding-bottom: 6px; }
-  .steps.flow h3 { font-size: 1.15rem; }
-  .steps.flow p { font-size: .98rem; }
-  .steps.flow .quote { font-style: italic; }
-  .mailnote { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--soft); font-size: .92rem; }
-  .mailnote svg { width: 22px; height: 22px; color: var(--sky); flex: none; }
-  .mailnote strong { display: block; letter-spacing: -.01em; }
-  .mailnote span { color: var(--muted); }
-  .mailnote span strong { color: var(--ink); }
-  .modes { list-style: none; display: grid; gap: 8px; margin-top: 12px; }
-  .modes li { padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; font-size: .95rem; letter-spacing: -.01em; }
-  @media (min-width: 620px) { .steps.flow { margin: 30px 30px 22px; } .modes { grid-template-columns: repeat(3, 1fr); } }
-  .btn > svg:first-child { width: 19px; height: 19px; }
-  @media (hover: hover) { .btn:hover > svg:first-child { transform: none; } }
-
-  /* ---------- Pilot ---------- */
-  .pilot { background: var(--soft); border-radius: 28px; padding: 44px 24px; will-change: transform; }
-  .pilot p { color: var(--muted); font-size: 1.1rem; max-width: 32em; margin-top: 16px; text-wrap: pretty; }
-  .pilot .actions { justify-content: flex-start; }
-  .terms { list-style: none; display: grid; gap: 10px; margin-top: 30px; font-weight: 600; letter-spacing: -.01em; }
-  .terms li { display: flex; align-items: center; gap: 10px; }
-  .terms svg { width: 18px; height: 18px; color: var(--sky); flex: none; }
-  @media (min-width: 860px) { .pilot { padding: 84px 80px; border-radius: 36px; } .terms { grid-template-columns: repeat(3, auto); justify-content: start; gap: 34px; } }
-
-  /* ---------- Fragen ---------- */
-  .qa { border-top: 1px solid var(--line); }
-  details { border-bottom: 1px solid var(--line); interpolate-size: allow-keywords; }
-  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; font-weight: 600; font-size: 1.12rem; letter-spacing: -.02em; line-height: 1.3; -webkit-tap-highlight-color: transparent; }
+  /* Fragen */
+  .qa { margin-top: 28px; border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 18px 36px 18px 0; font-weight: 600; position: relative; list-style: none; }
   summary::-webkit-details-marker { display: none; }
-  summary span { transition: transform .5s var(--ease), color .3s; }
-  summary i { flex: none; position: relative; width: 30px; height: 30px; border-radius: 50%; background: var(--soft); transition: background .4s var(--ease), color .4s, transform .5s var(--ease); }
-  summary i::before, summary i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; border-radius: 2px; background: currentColor; transition: transform .5s var(--ease); }
-  summary i::after { transform: rotate(90deg); }
-  @media (hover: hover) { summary:hover span { transform: translateX(6px); color: var(--sky); } summary:hover i { background: var(--sky); color: #fff; } }
-  details[open] summary i { background: var(--sky); color: #fff; transform: rotate(180deg); }
-  details[open] summary i::after { transform: rotate(0deg); }
-  details p { color: var(--muted); padding: 0 46px 24px 0; max-width: 36em; }
-  details::details-content { height: 0; overflow: clip; opacity: 0; transition: height .5s var(--ease), opacity .5s var(--ease), content-visibility .5s allow-discrete; }
-  details[open]::details-content { height: auto; opacity: 1; }
+  summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font-size: 1.5rem; font-weight: 400; color: var(--accent); }
+  details[open] summary::after { content: "–"; }
+  details p { padding: 0 0 20px; color: var(--muted); max-width: 40em; }
 
-  /* ---------- Kontakt ---------- */
-  .contact { background: linear-gradient(180deg, var(--sky-deep), var(--sky)); color: #fff; border-radius: 28px; padding: 64px 24px; text-align: center; will-change: transform; }
-  .contact h2 { max-width: 12em; margin: 0 auto; }
-  .contact p { max-width: 28em; margin: 18px auto 0; font-size: 1.14rem; font-weight: 500; line-height: 1.45; text-wrap: pretty; }
-  .contact .who { font-size: .95rem; line-height: 1.7; margin-top: 24px; opacity: .95; }
-  .contact .who a { font-weight: 700; font-size: 1.04rem; text-underline-offset: 4px; overflow-wrap: anywhere; }
-  .contact .person { display: inline-flex; align-items: center; gap: 12px; margin-top: 28px; padding: 10px 18px 10px 10px; border-radius: 999px; background: rgba(255,255,255,.16); text-align: left; font-size: .92rem; line-height: 1.3; }
-  .contact .person strong { display: block; font-size: 1rem; }
-  .contact .avatar { width: 42px; height: 42px; border-radius: 50%; background: #fff; color: var(--sky); display: grid; place-items: center; font-weight: 700; flex: none; }
-  .contact .actions { margin-top: 26px; }
-  @media (min-width: 860px) { .contact { padding: 116px 80px; border-radius: 36px; } }
+  /* Kontakt */
+  .contact p { margin-top: 14px; max-width: 34em; }
+  .person { margin-top: 24px; display: flex; align-items: center; gap: 14px; }
+  .avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 700; flex: none; }
+  .person span { color: var(--muted); font-size: 1rem; }
+  .person strong { display: block; color: var(--ink); }
 
-  /* ---------- Rechtliches ---------- */
+  /* Rechtliches */
   .legal { padding: 56px 0; border-top: 1px solid var(--line); }
   .legal + .legal { padding-top: 0; border-top: 0; }
   .legal h2 { font-size: 1.4rem; letter-spacing: -.02em; margin-bottom: 14px; }
@@ -294,196 +147,570 @@
   .legal p { color: var(--muted); font-size: .95rem; max-width: 46em; margin-top: 8px; }
   .legal a { color: var(--ink); text-underline-offset: 3px; }
 
-  footer { border-top: 1px solid var(--line); padding: 28px 0 calc(40px + env(safe-area-inset-bottom)); color: var(--muted); font-size: .9rem; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 calc(40px + env(safe-area-inset-bottom)); color: var(--muted); font-size: .92rem; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }
   footer nav { display: flex; gap: 20px; }
-  footer a { color: var(--muted); text-underline-offset: 3px; transition: color .25s; }
-  footer a:hover { color: var(--ink); }
+  footer a { color: var(--muted); }
 
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .js .rise, .js [data-r], .js .step h3, .js .step p, .js .line.wait, .js .line .w, .js .done.wait { opacity: 1; transform: none; }
-    .js .done.wait .tick path { stroke-dashoffset: 0; }
+  /* ---------- Optik: dunkler Kopfbereich mit Handy ---------- */
+  :root { --navy: #0E2A44; --navy-2: #143756; --tint: #EEF4FA; }
+  .top { background: var(--navy); border-bottom-color: var(--navy); }
+  .top .logo, .top nav a.link { color: #fff; }
+  .top .btn.small { background: #fff; color: var(--navy); border-color: #fff; }
+  .top .btn.small:hover { background: var(--tint); border-color: var(--tint); }
+  .hero { background: var(--navy); color: #fff; border-bottom: 0; padding: 48px 0 64px; overflow: hidden; }
+  .hero .lead { color: #fff; }
+  .hero .hint { color: #C9D6E3; }
+  .hero .btn { background: #fff; color: var(--navy); border-color: #fff; }
+  .hero .btn:hover { background: var(--tint); border-color: var(--tint); }
+  .hero .btn.line { background: transparent; color: #fff; border-color: rgba(255,255,255,.55); }
+  .hero .btn.line:hover { background: var(--navy-2); }
+  .hero-grid { display: grid; gap: 48px; align-items: center; }
+  @media (min-width: 940px) { .hero-grid { grid-template-columns: 1.15fr .85fr; gap: 56px; } .hero { padding: 80px 0 96px; } }
+
+  .visual { position: relative; max-width: 340px; margin: 0 auto; padding-bottom: 76px; }
+  .phone { width: 260px; margin: 0 auto; border-radius: 40px; background: #050D16; padding: 12px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.55); }
+  .screen { border-radius: 30px; background: #F6F8FA; color: var(--ink); padding: 18px 16px 20px; min-height: 470px; display: flex; flex-direction: column; }
+  .status { display: flex; justify-content: space-between; font-size: .75rem; font-weight: 600; color: var(--ink); padding: 0 6px; }
+  .caller { text-align: center; margin-top: 26px; }
+  .caller .pic { width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 50%; background: var(--navy); display: grid; place-items: center; }
+  .caller .pic svg { width: 32px; height: 32px; }
+  .caller strong { display: block; font-size: 1.05rem; }
+  .caller span { font-size: .82rem; color: var(--accent); font-weight: 600; }
+  .wave { display: flex; justify-content: center; align-items: center; gap: 4px; height: 34px; margin: 16px 0 6px; }
+  .wave i { width: 4px; border-radius: 2px; background: var(--accent); }
+  .timer { text-align: center; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bubbles { margin-top: 18px; display: grid; gap: 8px; font-size: .82rem; line-height: 1.35; }
+  .bubble { padding: 9px 12px; border-radius: 14px; max-width: 88%; }
+  .bubble.them { background: #fff; border: 1px solid var(--line); justify-self: end; }
+  .bubble.bot { background: var(--accent); color: #fff; }
+  .endcall { margin: auto auto 0; width: 48px; height: 48px; border-radius: 50%; background: #E0453A; display: grid; place-items: center; }
+  .endcall svg { width: 22px; height: 22px; }
+  .notify { position: absolute; left: -18px; right: -18px; bottom: 0; background: #fff; color: var(--ink); border-radius: 14px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start; box-shadow: 0 18px 40px -16px rgba(0,0,0,.5); font-size: .85rem; line-height: 1.35; }
+  .notify .ic { flex: none; width: 34px; height: 34px; border-radius: 9px; background: var(--brand); display: grid; place-items: center; }
+  .notify .ic svg { width: 18px; height: 18px; }
+  .notify strong { display: block; font-size: .9rem; }
+  .notify span { color: var(--muted); }
+  @media (min-width: 520px) { .notify { left: -40px; right: -40px; } }
+
+  /* ---------- Farbige Abschnitte ---------- */
+  .sec.tint { background: var(--tint); border-bottom: 0; }
+  .sec.tint .call, .sec.tint .mode, .sec.tint .price { background: #fff; }
+  .sec.tint .mail { background: #fff; }
+  .sec.dark { background: var(--navy); color: #fff; border-bottom: 0; }
+  .sec.dark .intro, .sec.dark p { color: #D3DEE8; }
+  .sec.dark a { color: #fff; }
+  .sec.dark .btn { background: #fff; color: var(--navy); border-color: #fff; }
+  .sec.dark .btn.line { background: transparent; color: #fff; border-color: rgba(255,255,255,.55); }
+  .sec.dark .avatar { background: #fff; color: var(--navy); }
+  .sec.dark .person span { color: #D3DEE8; } .sec.dark .person .avatar { color: var(--navy); } .sec.dark .person strong { color: #fff; }
+
+  /* ---------- Symbole ---------- */
+  .ico { width: 44px; height: 44px; border-radius: 10px; background: var(--tint); display: grid; place-items: center; margin-bottom: 12px; }
+  .ico svg { width: 26px; height: 26px; color: var(--accent); }
+  .branchen { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (min-width: 760px) { .branchen { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+  .branche { border: 1px solid var(--line); border-radius: 10px; padding: 18px; background: #fff; }
+  .branche h3 { font-size: 1.02rem; }
+  .branche p { margin-top: 4px; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+
+  /* ---------- Fotos ---------- */
+  .story { padding: 64px 0; }
+  .story-grid { display: grid; gap: 28px; align-items: center; }
+  @media (min-width: 860px) { .story-grid { grid-template-columns: 1.1fr .9fr; gap: 56px; } .story { padding: 88px 0; } }
+  .story img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 85%; border-radius: 10px; display: block; }
+  .story h2 { max-width: 14em; }
+  .story p { margin-top: 14px; color: var(--muted); max-width: 30em; }
+  .photo-tiles { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (min-width: 860px) { .photo-tiles { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
+  .ptile { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+  .ptile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .ptile div { padding: 14px 16px 16px; }
+  .ptile h3 { font-size: 1.02rem; }
+  .ptile p { margin-top: 4px; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+  .also { margin-top: 22px; color: var(--muted); max-width: 40em; }
+
+  /* ---------- Rechner ---------- */
+  .calc { margin-top: 32px; display: grid; gap: 24px; border: 1px solid var(--line); border-radius: 10px; padding: 24px; background: #fff; }
+  @media (min-width: 860px) { .calc { grid-template-columns: 1fr 1fr; gap: 40px; padding: 32px; } }
+  .calc label { display: block; font-weight: 600; font-size: 1rem; margin-top: 18px; }
+  .calc label:first-child { margin-top: 0; }
+  .calc .row { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+  .calc input[type=range] { flex: 1; accent-color: var(--accent); height: 28px; }
+  .calc output { min-width: 84px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .calc .result { background: var(--navy); color: #fff; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; justify-content: center; }
+  .calc .result span { color: #D3DEE8; font-size: 1rem; }
+  .calc .result strong { display: block; font-size: clamp(2rem, 5vw, 2.6rem); letter-spacing: -.02em; margin: 4px 0 10px; font-variant-numeric: tabular-nums; }
+  .calc .result p { color: #D3DEE8; font-size: 1rem; }
+  .calc .result p b { color: #fff; }
+  .calc-note { margin-top: 14px; font-size: .92rem; color: var(--muted); max-width: 44em; }
+
+  /* ---------- Faktenleiste ---------- */
+  .facts { border-bottom: 1px solid var(--line); background: #fff; }
+  .facts ul { list-style: none; margin: 0; padding: 22px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
+  @media (min-width: 860px) { .facts ul { grid-template-columns: repeat(4, 1fr); padding: 26px 0; } }
+  .facts li { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 1rem; line-height: 1.3; }
+  .facts li svg { width: 26px; height: 26px; flex: none; color: var(--accent); }
+
+  /* ---------- Hörprobe ---------- */
+  .player { margin-top: 32px; background: var(--navy); color: #fff; border-radius: 12px; padding: 20px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }
+  @media (min-width: 760px) { .player { padding: 24px 28px; gap: 24px; } }
+  .play { width: 64px; height: 64px; border-radius: 50%; border: 0; background: #fff; color: var(--navy); display: grid; place-items: center; cursor: pointer; }
+  .play:hover { background: #E4EEF7; }
+  .play svg { width: 26px; height: 26px; }
+  .play .i-pause { display: none; }
+  .player.playing .play .i-play { display: none; }
+  .player.playing .play .i-pause { display: block; }
+  .player > div { min-width: 0; }
+  .bars { overflow: hidden; }
+  .ptitle { font-weight: 700; font-size: 1.05rem; }
+  .psub { color: #D3DEE8; font-size: .95rem; }
+  .bars { margin-top: 12px; display: flex; align-items: center; gap: 3px; height: 40px; cursor: pointer; }
+  .bars i { flex: 1; background: #5E7590; border-radius: 2px; min-width: 2px; }
+  .bars i.on { background: #fff; }
+  .ptime { margin-top: 6px; font-size: .9rem; color: #D3DEE8; font-variant-numeric: tabular-nums; }
+  .player .wait { display: none; grid-column: 1 / -1; color: #D3DEE8; font-size: .98rem; }
+  .player .wait a { color: #fff; }
+  .player.noaudio .play, .player.noaudio .bars, .player.noaudio .ptime { display: none; }
+  .player.noaudio { grid-template-columns: 1fr; }
+  .player.noaudio .wait { display: block; }
+  .call li { transition: background-color .25s; padding-left: 12px; padding-right: 12px; margin: 0 -12px; border-radius: 6px; }
+  .call li.now { background: #E4EEF7; }
+  .player.playing ~ .talk .call li { cursor: pointer; }
+
+  /* ---------- Ablauf ---------- */
+  .flow { margin-top: 40px; display: grid; gap: 14px; counter-reset: f; }
+  @media (min-width: 860px) { .flow { grid-template-columns: repeat(4, 1fr); gap: 0; } }
+  .fstep { position: relative; border: 1px solid var(--line); border-radius: 10px; padding: 22px 20px; background: #fff; transition: border-color .3s, background-color .3s; }
+  @media (min-width: 860px) {
+    .fstep { margin-right: 28px; }
+    .fstep:not(:last-child)::after { content: ""; position: absolute; right: -24px; top: 50%; width: 20px; height: 2px; background: var(--line); }
+    .fstep:last-child { margin-right: 0; }
   }
+  .fstep .ico { margin-bottom: 14px; }
+  .fstep h3 { font-size: 1.05rem; }
+  .fstep p { margin-top: 6px; color: var(--muted); font-size: .97rem; line-height: 1.5; }
+  .fstep.active { border-color: var(--accent); background: #F5F9FD; }
+  .fstep .t { display: block; font-size: .88rem; color: var(--muted); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Vergleich ---------- */
+  .compare { margin-top: 36px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+  .compare table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+  .compare th, .compare td { text-align: left; padding: 16px 20px; border-top: 1px solid var(--line); vertical-align: top; line-height: 1.45; }
+  .compare thead th { border-top: 0; font-size: 1rem; }
+  .compare thead th:last-child { background: var(--navy); color: #fff; }
+  .compare tbody th { font-weight: 600; width: 26%; }
+  .compare td { color: var(--muted); }
+  .compare td:last-child { color: var(--ink); background: #F5F9FD; }
+  @media (max-width: 700px) {
+    .compare thead { display: none; }
+    .compare tr { display: block; border-top: 1px solid var(--line); padding: 14px 16px; }
+    .compare tr:first-child { border-top: 0; }
+    .compare th, .compare td { display: block; border: 0; padding: 4px 0; width: auto; }
+    .compare td:last-child { background: none; }
+    .compare tbody th { width: auto; }
+    .compare td::before { content: attr(data-l); display: block; font-size: .85rem; font-weight: 600; color: var(--muted); }
+  }
+
+  /* ---------- Vertrauen ---------- */
+  .trust { margin-top: 36px; display: grid; gap: 14px; }
+  @media (min-width: 760px) { .trust { grid-template-columns: 1fr 1fr; gap: 18px; } }
+  .trust > div { border: 1px solid var(--line); border-radius: 10px; padding: 22px; background: #fff; display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; }
+  .trust .ico { grid-row: span 2; margin: 0; }
+  .trust h3 { font-size: 1.05rem; }
+  .trust p { color: var(--muted); font-size: .97rem; line-height: 1.5; }
+
+  /* ---------- Bewegung ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+    .wave i { animation: wv 1.1s ease-in-out infinite alternate; transform-origin: center; }
+    .wave i:nth-child(3n) { animation-delay: -.3s; } .wave i:nth-child(3n+1) { animation-delay: -.7s; } .wave i:nth-child(4n) { animation-duration: .8s; }
+    @keyframes wv { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+    .js .bubbles .bubble { opacity: 0; transform: translateY(8px); animation: pop .5s ease forwards; }
+    .js .bubbles .bubble:nth-child(1) { animation-delay: .8s; } .js .bubbles .bubble:nth-child(2) { animation-delay: 2.2s; }
+    .js .notify { opacity: 0; transform: translateY(10px); animation: pop .5s ease 3.6s forwards; }
+    @keyframes pop { to { opacity: 1; transform: none; } }
+  }
+
+  /* ---------- Handy-Leiste ---------- */
+  .mbar { display: none; }
+  @media (max-width: 760px) {
+    .mbar { display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); transform: translateY(110%); transition: transform .3s; }
+    .mbar.show { transform: none; }
+    .mbar .btn { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 0 10px; font-size: .95rem; }
+    body { padding-bottom: 76px; }
+  }
+  .avatar svg { width: 100%; height: 100%; }
+  .person .avatar { background: none; border-radius: 0; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* ---------- Branchen-Umschalter ---------- */
+  .cases { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .cases button { font: inherit; font-size: .97rem; font-weight: 600; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+  .cases button:hover { border-color: var(--accent); }
+  .cases button[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .cases + .player { margin-top: 16px; }
+  .player[hidden], .talk[hidden] { display: none; }
+
+  /* ---------- Begrüßung ---------- */
+  .greet { margin-top: 32px; display: grid; gap: 22px; border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
+  @media (min-width: 860px) { .greet { grid-template-columns: 1fr 1fr; gap: 40px; padding: 32px; align-items: center; } }
+  .greet h3 { font-size: 1.1rem; }
+  .greet p { margin-top: 6px; color: var(--muted); }
+  .greet input { margin-top: 16px; width: 100%; box-sizing: border-box; font: inherit; padding: 12px 14px; border: 1px solid #B9C3CC; border-radius: 8px; }
+  .greet input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+  .gout { background: var(--navy); color: #fff; border-radius: 10px; padding: 22px 24px; }
+  .gout .who { font-size: .88rem; font-weight: 700; color: #D3DEE8; }
+  .gout p { margin-top: 4px; color: #fff; font-size: 1.15rem; line-height: 1.5; }
+
+  /* ---------- Rufumleitung ---------- */
+  .divert { margin-top: 24px; border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 0 20px; }
+  .divert summary { cursor: pointer; font-weight: 600; padding: 16px 0; }
+  .divert p { color: var(--muted); font-size: .97rem; margin: 0 0 14px; }
+  .divert table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: .97rem; }
+  .divert th, .divert td { text-align: left; padding: 10px 8px 10px 0; border-top: 1px solid var(--line); vertical-align: top; }
+  .divert th { font-weight: 600; }
+  .divert td:last-child { color: var(--muted); }
+  .divert code { font-family: ui-monospace, Menlo, monospace; font-size: .95rem; background: var(--soft); padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
+  @media (max-width: 600px) { .divert tr { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line); padding: 8px 0; } .divert th, .divert td { border: 0; padding: 2px 0; } }
 </style>
-<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-<header class="top" id="topbar">
+<script>document.documentElement.classList.add("js")</script>
+<header class="top">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Isar Agents Startseite">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M6 20c4-6 8 6 12 0s6-4 8-2" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#0070C9"/><g transform="translate(18.13 19.91) scale(2.55)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="#fff" stroke-width=".6"/><path d="M15.05 5A5 5 0 0 1 19 8.95" stroke-width="2.3"/><path d="M15.05 1A9 9 0 0 1 23 8.94" stroke-width="2.3"/></g></svg>
       Isar Agents
     </a>
     <nav aria-label="Hauptnavigation">
-      <a class="link" href="#leistung">Leistung</a>
-      <a class="link" href="#so-gehts">Ablauf</a>
-      <a class="link" href="#pilot">Pilot</a>
+      <a class="link" href="#hoeren">So klingt es</a>
+      <a class="link" href="#ablauf">Ablauf</a>
+      <a class="link" href="#leistung">Was er kann</a>
+      <a class="link" href="#preis">Preis</a>
       <a class="link" href="#fragen">Fragen</a>
-      <a class="btn small" href="#kontakt">Kostenlos testen</a>
+      <a class="btn small" href="tel:+498937040253">Demo anrufen</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
 
-  <div class="hero">
-    <div class="wrap">
-      <div id="heroCopy">
-        <span class="eyebrow rise" style="--i:0">KI-Telefonassistenz aus München</span>
-        <h1 class="rise" style="--i:1">Kein Anruf geht mehr verloren.</h1>
-        <p class="lead rise" style="--i:2">Unser Assistent geht ran, wenn Ihr Team keine Hand frei hat. Er nimmt Anliegen und Termine auf und beantwortet die üblichen Fragen.</p>
-        <div class="actions rise" style="--i:3">
-          <a class="btn" data-demo href="tel:DEMO-NUMMER"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3l1.500 4-2 1.200a9 9 0 0 0 4.300 4.300L13 10.500l4 1.500v3a2 2 0 0 1-2 2A13 13 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg> Jetzt anrufen und testen</a>
-          <a class="btn" data-nodemo href="#kontakt">Erstgespräch vereinbaren <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-          <a class="btn quiet" href="#anruf">So läuft ein Anruf</a>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Wir gehen für Sie ans Telefon, wenn Sie keine Hand frei haben.</h1>
+        <p class="lead">Unser KI-Telefonassistent nimmt Anrufe an, beantwortet einfache Fragen, nimmt Anliegen und Terminwünsche auf und schickt Ihnen nach jedem Gespräch eine kurze Mail. Ihre Nummer bleibt, und wir richten alles für Sie ein.</p>
+        <div class="actions">
+          <a class="btn" href="tel:+498937040253"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3l1.5 4-2 1.2a9 9 0 0 0 4.3 4.3L13 10.5l4 1.5v3a2 2 0 0 1-2 2A13 13 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Demo anrufen: 089 37040253</a>
+          <a class="btn line" href="/e/">Im Browser ausprobieren</a>
         </div>
-        <p class="demo-no rise" data-demo style="--i:4">Demo-Nummer: <a href="tel:DEMO-NUMMER">089 [Demo-Nummer]</a> · rund um die Uhr</p>
-        <ul class="chips rise" style="--i:5">
-          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.500l3.2 3L13 4.5"/></svg>4 Wochen kostenlos</li>
-          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.500l3.2 3L13 4.5"/></svg>Ihre Nummer bleibt</li>
-          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.500l3.2 3L13 4.5"/></svg>Monatlich kündbar</li>
-        </ul>
+        <p class="hint">Die Demo spielt einen Entrümpelungsbetrieb. Tun Sie einfach so, als wären Sie ein Kunde, und hören Sie, wie der Assistent reagiert.</p>
       </div>
-    </div>
-  </div>
-
-  <section aria-label="Auf einen Blick">
-    <div class="wrap">
-      <div class="facts">
-        <div class="fact" data-r style="--i:0"><strong>Persönlich eingerichtet</strong><span>Mit festem Ansprechpartner aus München.</span></div>
-        <div class="fact" data-r style="--i:1"><strong>Ihre Nummer bleibt</strong><span>Es reicht eine Rufumleitung.</span></div>
-        <div class="fact" data-r style="--i:2"><strong>Deutsch und Englisch</strong><span>Je nachdem, wie der Anrufer spricht.</span></div>
-        <div class="fact" data-r style="--i:3"><strong>Kein Aufwand</strong><span>Wir richten alles für Sie ein.</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <p class="story" id="story">Montagmorgen, 9 Uhr. Alle haben zu tun. Das Telefon klingelt trotzdem. <span class="hl">Ab jetzt geht jemand ran.</span></p>
-    </div>
-  </section>
-
-  <section class="sec" id="anruf" style="padding-top:0">
-    <div class="wrap">
-      <div class="demo" data-r id="demo">
-        <div class="panel flow-panel">
-          <div class="panel-top">
-            <span class="live"><i></i>So läuft ein Anruf</span>
-            <span class="name">Beispiel</span>
+      <div class="visual" aria-hidden="true">
+        <div class="phone"><div class="screen">
+          <div class="status"><span>14:32</span><span>5G</span></div>
+          <div class="caller">
+            <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3l1.5 4-2 1.2a9 9 0 0 0 4.3 4.3L13 10.5l4 1.5v3a2 2 0 0 1-2 2A13 13 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></div>
+            <strong>Muster Entrümpelung</strong>
+            <span>Assistent im Gespräch</span>
           </div>
-          <ol class="steps flow">
-            <li class="step"><small>14:32 Uhr</small><h3>Ein Kunde ruft an</h3><p>Ihr Team ist gerade beschäftigt. Früher wäre das ein verpasster Anruf gewesen.</p></li>
-            <li class="step"><small>Nach 2 Sekunden</small><h3>Ihr Assistent geht ran</h3><p class="quote">"Guten Tag, Muster und Partner. Sie sprechen mit unserer KI-Assistenz. Wie kann ich helfen?"</p></li>
-            <li class="step"><small>Im Gespräch</small><h3>Er nimmt das Anliegen auf</h3><p>Name, Rückrufnummer und worum es geht. Am Ende liest er alles noch einmal vor.</p></li>
-            <li class="step"><small>Direkt danach</small><h3>Das Anliegen landet bei Ihnen</h3><p>Sie bekommen eine kurze, sortierte Mail und rufen zurück. Auf Wunsch binden wir Ihren Terminkalender an.</p>
-              <div class="mailnote"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="2"/><path d="M3.500 6l6.500 5 6.500-5"/></svg><span><strong>Rückruf: Frau Huber</strong>möchte einen Termin nächste Woche</span></div></li>
-            <li class="step"><small>Ganz wie Sie wollen</small><h3>Sie entscheiden, wann er rangeht</h3><p>Wir richten ihn so ein, wie es zu Ihnen passt. Persönlich, mit festem Ansprechpartner.</p>
-              <ul class="modes"><li>Sofort, für alles</li><li>Nur außerhalb der Öffnungszeiten</li><li>Wenn nach 30 Sekunden keiner abnimmt</li></ul></li>
+          <div class="wave"><i style="height:8px"></i><i style="height:16px"></i><i style="height:26px"></i><i style="height:14px"></i><i style="height:30px"></i><i style="height:20px"></i><i style="height:10px"></i><i style="height:24px"></i><i style="height:32px"></i><i style="height:18px"></i><i style="height:12px"></i><i style="height:22px"></i><i style="height:28px"></i><i style="height:14px"></i><i style="height:8px"></i></div>
+          <div class="timer">00:42</div>
+          <div class="bubbles">
+            <div class="bubble them">Ich möchte meinen Keller entrümpeln lassen. Fünf Räume, in Nymphenburg.</div>
+            <div class="bubble bot">Gern. Passt Ihnen eine Besichtigung am Montag oder Dienstag?</div>
+          </div>
+          <div class="endcall"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c5-5 13-5 18 0l-2.5 2.5-3-1.5v-2.5a11 11 0 0 0-7 0V16l-3 1.5z"/></svg></div>
+        </div></div>
+        <div class="notify">
+          <div class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="10" rx="2"/><path d="M3.5 6l6.5 5 6.5-5"/></svg></div>
+          <div><strong>Neuer Anruf: Kellerentrümpelung</strong><span>Herr Weber bittet um Rückruf, Besichtigung am Montag gewünscht</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="Das Wichtigste in Kürze"><div class="wrap"><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Rund um die Uhr erreichbar</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Deutsch und Englisch</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Monatlich kündbar</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ansprechpartner in München</li></ul></div></section>
+
+  <section class="story">
+    <div class="wrap story-grid">
+      <img src="img/einsatz-handy.jpg" alt="Ein Arbeiter mit Helm und Warnweste schaut auf der Baustelle auf sein Handy" width="1400" height="916" loading="lazy">
+      <div>
+        <h2>Ihr Team ist im Einsatz. Das Telefon klingelt trotzdem.</h2>
+        <p>Auf der Baustelle, beim Kunden oder unterwegs im Wagen: Oft kann gerade niemand rangehen. Wer dann nicht durchkommt, ruft häufig einfach den nächsten Betrieb an.</p>
+        <p>Genau diese Anrufe nimmt der Assistent an. Sie rufen zurück, wenn Sie wieder Zeit haben, und wissen schon, worum es geht.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tint" id="hoeren">
+    <div class="wrap">
+      <h2>So läuft ein Anruf ab.</h2>
+      <p class="intro">Ein Beispiel aus unserer Demo. Der Betrieb ist ausgedacht, das Gespräch läuft so oder ähnlich. Drücken Sie auf Abspielen, der Text läuft mit.</p>
+      <div class="cases" role="tablist" aria-label="Beispiele nach Branche"><button type="button" role="tab" aria-selected="true" data-case="e">Entrümpelung</button><button type="button" role="tab" aria-selected="false" data-case="h">Handwerk</button><button type="button" role="tab" aria-selected="false" data-case="r">Reinigung</button><button type="button" role="tab" aria-selected="false" data-case="v">Hausverwaltung</button></div>
+      <div class="player" id="player">
+        <button class="play" type="button" aria-label="Hörprobe abspielen"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+        <div>
+          <div class="ptitle">Hörprobe: Anruf bei Muster Entrümpelung</div>
+          <div class="psub">Ein echter Anruf bei unserer Demo, ungeschnitten.</div>
+          <div class="bars" aria-hidden="true"><i style="height:8px"></i><i style="height:23px"></i><i style="height:33px"></i><i style="height:34px"></i><i style="height:26px"></i><i style="height:15px"></i><i style="height:10px"></i><i style="height:15px"></i><i style="height:13px"></i><i style="height:9px"></i><i style="height:10px"></i><i style="height:10px"></i><i style="height:12px"></i><i style="height:21px"></i><i style="height:29px"></i><i style="height:30px"></i><i style="height:24px"></i><i style="height:10px"></i><i style="height:21px"></i><i style="height:33px"></i><i style="height:37px"></i><i style="height:31px"></i><i style="height:19px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:20px"></i><i style="height:16px"></i><i style="height:10px"></i><i style="height:8px"></i><i style="height:9px"></i><i style="height:16px"></i><i style="height:23px"></i><i style="height:26px"></i><i style="height:23px"></i><i style="height:11px"></i><i style="height:19px"></i><i style="height:32px"></i><i style="height:37px"></i><i style="height:34px"></i><i style="height:22px"></i><i style="height:8px"></i><i style="height:20px"></i><i style="height:25px"></i><i style="height:23px"></i><i style="height:16px"></i><i style="height:10px"></i><i style="height:8px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:21px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:16px"></i><i style="height:29px"></i><i style="height:36px"></i><i style="height:35px"></i><i style="height:25px"></i><i style="height:9px"></i><i style="height:20px"></i><i style="height:29px"></i><i style="height:29px"></i><i style="height:22px"></i><i style="height:13px"></i><i style="height:8px"></i></div>
+          <div class="ptime"><span id="pcur">0:00</span> von <span id="pdur">0:00</span></div>
+        </div>
+        <p class="wait">Die Hörprobe folgt in Kürze. Bis dahin hören Sie den Assistenten am besten live: <a href="tel:+498937040253">089 37040253</a> anrufen oder <a href="/e/">im Browser sprechen</a>.</p>
+        <audio id="demo-audio" preload="metadata" src="audio/demo-anruf.mp3"></audio>
+      </div>
+      <div class="talk" data-case="e">
+        <div class="call">
+          <div class="call-head"><strong>Anruf bei Muster Entrümpelung</strong>, Dienstag 14:32 Uhr, das Team ist im Einsatz</div>
+          <ol>
+            <li class="bot"><span class="who">Assistent</span><p>Guten Tag, Muster Entrümpelung. Sie sprechen mit unserer KI-Assistenz. Wie kann ich Ihnen helfen?</p></li>
+            <li><span class="who">Anrufer</span><p>Ich möchte meinen Keller entrümpeln lassen. Fünf Räume, in Nymphenburg, bis nächsten Dienstag.</p></li>
+            <li class="bot"><span class="who">Assistent</span><p>Das machen wir gern. Damit Sie einen Festpreis bekommen, schaut sich ein Kollege den Keller kurz vor Ort an. Passt Ihnen eine Besichtigung am Montag oder Dienstag?</p></li>
+            <li><span class="who">Anrufer</span><p>Was kostet das denn ungefähr?</p></li>
+            <li class="bot"><span class="who">Assistent</span><p>Am Telefon nenne ich keinen Preis, weil jeder Keller anders ist. Den Festpreis bekommen Sie bei der Besichtigung.</p></li>
+            <li><span class="who">Anrufer</span><p>Okay, dann Montag Vormittag.</p></li>
+            <li class="bot"><span class="who">Assistent</span><p>Gern. Wie ist Ihr Name, und unter welcher Nummer erreichen wir Sie? Das Team meldet sich dann zur Bestätigung.</p></li>
           </ol>
         </div>
+        <div>
+          <div class="mail">
+            <span class="label">Kurz danach in Ihrem Postfach</span>
+            <h3>Neuer Anruf: Kellerentrümpelung in Nymphenburg</h3>
+            <dl>
+              <dt>Anrufer</dt><dd>Herr Weber</dd>
+              <dt>Rückruf</dt><dd>0170 …</dd>
+              <dt>Anliegen</dt><dd>Keller, 5 Räume, soll bis nächsten Dienstag leer sein</dd>
+              <dt>Wunsch</dt><dd>Besichtigung am Montag Vormittag</dd>
+              <dt>Preis</dt><dd>Hat gefragt, auf Besichtigung verwiesen</dd>
+            </dl>
+            <p>Sie rufen zurück und bestätigen den Termin. Kein Anruf ist verloren gegangen.</p>
+          </div>
+          <p class="small-note">Am besten hören Sie es sich selbst an: <a href="tel:+498937040253">089 37040253</a> anrufen oder <a href="/e/">im Browser sprechen</a>.</p>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <section class="sec" id="leistung" style="padding-top:0">
-    <div class="wrap split">
-      <div class="split-head">
-        <span class="kicker" data-r>Leistung</span>
-        <h2 data-r>Was der Assistent übernimmt.</h2>
-        <p class="sub" data-r>Die Anrufe, die jeden Tag gleich sind. Alles Besondere bleibt bei Ihnen.</p>
+      <div class="talk" data-case="h" hidden>
+        <div class="call">
+          <div class="call-head"><strong>Anruf bei Muster Haustechnik</strong>, Montag 7:50 Uhr, alle sind auf Baustellen</div>
+          <ol><li class="bot"><span class="who">Assistent</span><p>Guten Morgen, Muster Haustechnik. Sie sprechen mit unserer KI-Assistenz. Wie kann ich Ihnen helfen?</p></li><li><span class="who">Anrufer</span><p>Bei uns tropft seit gestern die Heizung im Bad, unter dem Heizkörper ist schon eine kleine Pfütze.</p></li><li class="bot"><span class="who">Assistent</span><p>Das klingt unangenehm. Ich nehme das gleich für die Kollegen auf. In welchem Ort sind Sie, und seit wann genau tropft es?</p></li><li><span class="who">Anrufer</span><p>In Pasing, seit gestern Abend. Wann kann denn jemand kommen?</p></li><li class="bot"><span class="who">Assistent</span><p>Den Termin legt das Team fest, sobald es Ihre Nachricht hat. Darf ich Ihren Namen und Ihre Nummer aufnehmen? Dann meldet sich heute noch jemand bei Ihnen.</p></li></ol>
+        </div>
+        <div>
+          <div class="mail">
+            <span class="label">Kurz danach in Ihrem Postfach</span>
+            <h3>Neuer Anruf: tropfender Heizkörper in Pasing</h3>
+            <dl><dt>Anrufer</dt><dd>Frau Huber</dd><dt>Rückruf</dt><dd>0151 …</dd><dt>Anliegen</dt><dd>Heizkörper im Bad tropft seit gestern Abend, kleine Pfütze</dd><dt>Wunsch</dt><dd>Möglichst bald ein Termin</dd><dt>Hinweis</dt><dd>Hat nach Termin gefragt, Rückruf heute zugesagt</dd></dl>
+          </div>
+          <p class="small-note">Ein ausgedachtes Beispiel. So oder ähnlich kann es bei Ihnen klingen, was der Assistent sagt, legen Sie fest.</p>
+        </div>
       </div>
-      <div>
-        <ol class="rows">
-          <li class="row" data-r><span class="n">01</span><h3 class="tx">Termine und Reservierungen</h3><p class="tx">Er nimmt Terminwünsche auf und schickt sie Ihnen. Auf Wunsch trägt er sie direkt ein.</p></li>
-          <li class="row" data-r><span class="n">02</span><h3 class="tx">Öffnungszeiten und Anfahrt</h3><p class="tx">Wann Sie offen haben und wie man zu Ihnen kommt.</p></li>
-          <li class="row" data-r><span class="n">03</span><h3 class="tx">Häufige Fragen</h3><p class="tx">Sie geben die Antworten vor. Etwa zu Preisen, Unterlagen oder Parkplätzen.</p></li>
-          <li class="row" data-r><span class="n">04</span><h3 class="tx">Rückrufwünsche</h3><p class="tx">Er nimmt Name und Nummer auf und gibt sie an Sie weiter.</p></li>
-          <li class="row" data-r><span class="n">05</span><h3 class="tx">Deutsch und Englisch</h3><p class="tx">Er antwortet in der Sprache des Anrufers.</p></li>
-          <li class="row" data-r><span class="n">06</span><h3 class="tx">Ehrlich von Anfang an</h3><p class="tx">Er sagt gleich zu Beginn, dass er eine KI ist.</p></li>
-        </ol>
-        <div class="note" data-r>
-          <strong>Alles andere geht an Ihr Team.</strong>
-          <p>Sonderfälle, Beschwerden, medizinische oder rechtliche Fragen: Der Assistent nimmt Name und Nummer auf. Bei unklaren Fragen nimmt er einen Rückrufwunsch auf.</p>
+      <div class="talk" data-case="r" hidden>
+        <div class="call">
+          <div class="call-head"><strong>Anruf bei Muster Gebäudereinigung</strong>, Donnerstag 18:20 Uhr, nach Feierabend</div>
+          <ol><li class="bot"><span class="who">Assistent</span><p>Guten Abend, Muster Gebäudereinigung. Sie sprechen mit unserer KI-Assistenz. Wie kann ich Ihnen helfen?</p></li><li><span class="who">Anrufer</span><p>Wir suchen eine Reinigung für unser Büro. Etwa 300 Quadratmeter, zweimal pro Woche.</p></li><li class="bot"><span class="who">Assistent</span><p>Gern. Für ein Angebot schaut sich jemand die Räume kurz an. Wo ist das Büro, und ab wann soll es losgehen?</p></li><li><span class="who">Anrufer</span><p>In der Maxvorstadt, am liebsten ab Februar.</p></li><li class="bot"><span class="who">Assistent</span><p>Danke, das gebe ich weiter. Wann erreichen wir Sie am besten für einen Besichtigungstermin?</p></li></ol>
+        </div>
+        <div>
+          <div class="mail">
+            <span class="label">Kurz danach in Ihrem Postfach</span>
+            <h3>Neue Anfrage: Büroreinigung in der Maxvorstadt</h3>
+            <dl><dt>Anrufer</dt><dd>Herr Schmid</dd><dt>Rückruf</dt><dd>089 …</dd><dt>Anliegen</dt><dd>Büro, ca. 300 m², zweimal pro Woche</dd><dt>Start</dt><dd>Ab Februar</dd><dt>Wunsch</dt><dd>Besichtigung, erreichbar vormittags</dd></dl>
+          </div>
+          <p class="small-note">Ein ausgedachtes Beispiel. So oder ähnlich kann es bei Ihnen klingen, was der Assistent sagt, legen Sie fest.</p>
+        </div>
+      </div>
+      <div class="talk" data-case="v" hidden>
+        <div class="call">
+          <div class="call-head"><strong>Anruf bei Muster Hausverwaltung</strong>, Samstag 10:05 Uhr, Büro geschlossen</div>
+          <ol><li class="bot"><span class="who">Assistent</span><p>Guten Tag, Muster Hausverwaltung. Sie sprechen mit unserer KI-Assistenz. Wie kann ich Ihnen helfen?</p></li><li><span class="who">Anrufer</span><p>Bei uns im Haus ist die Haustür kaputt, sie schließt nicht mehr richtig.</p></li><li class="bot"><span class="who">Assistent</span><p>Danke für den Hinweis. Um welche Adresse geht es, und in welcher Wohnung wohnen Sie?</p></li><li><span class="who">Anrufer</span><p>Leopoldstraße, zweiter Stock links.</p></li><li class="bot"><span class="who">Assistent</span><p>Ich habe alles notiert. Die Verwaltung bekommt Ihre Meldung sofort und kümmert sich am Montag darum. Unter welcher Nummer erreichen wir Sie bei Rückfragen?</p></li></ol>
+        </div>
+        <div>
+          <div class="mail">
+            <span class="label">Kurz danach in Ihrem Postfach</span>
+            <h3>Schadensmeldung: Haustür schließt nicht</h3>
+            <dl><dt>Anrufer</dt><dd>Mieterin, 2. OG links</dd><dt>Rückruf</dt><dd>0176 …</dd><dt>Objekt</dt><dd>Leopoldstraße</dd><dt>Anliegen</dt><dd>Haustür schließt nicht mehr richtig</dd><dt>Hinweis</dt><dd>Bearbeitung am Montag zugesagt</dd></dl>
+          </div>
+          <p class="small-note">Ein ausgedachtes Beispiel. So oder ähnlich kann es bei Ihnen klingen, was der Assistent sagt, legen Sie fest.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="so-gehts" style="padding-top:0">
+  <section class="sec" id="leistung">
     <div class="wrap">
-      <span class="kicker" data-r>Ablauf</span>
-      <h2 data-r>In vier Schritten startklar.</h2>
-      <p class="sub" data-r>Sie müssen nichts installieren und nichts einrichten. Das übernehmen wir.</p>
+      <h2>Was der Assistent für Sie erledigt.</h2>
+      <p class="intro">Die Anrufe, die jeden Tag gleich sind. Alles Besondere bleibt bei Ihnen.</p>
+      <div class="grid">
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3l1.5 4-2 1.2a9 9 0 0 0 4.3 4.3L13 10.5l4 1.5v3a2 2 0 0 1-2 2A13 13 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></div><h3>Ans Telefon gehen</h3><p>Er geht ran, wenn Sie gerade auf einem Einsatz sind, telefonieren oder Feierabend haben.</p></div>
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7"/><path d="M12 17h.01"/></svg></div><h3>Fragen beantworten</h3><p>Öffnungszeiten, Anfahrt, Leistungen. Was er sagen soll, legen Sie fest.</p></div>
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h6M9 7h3"/></svg></div><h3>Anliegen aufnehmen</h3><p>Name, Rückrufnummer und worum es geht. Am Ende fasst er alles noch einmal zusammen.</p></div>
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Termine vorschlagen</h3><p>Zum Beispiel eine Besichtigung. Ob wir Ihren Kalender direkt anbinden können, prüfen wir vorher mit Ihnen.</p></div>
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg></div><h3>Ihnen alles per Mail schicken</h3><p>Nach jedem Gespräch bekommen Sie eine kurze Zusammenfassung und können gezielt zurückrufen.</p></div>
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>Deutsch und Englisch</h3><p>Er antwortet in der Sprache des Anrufers.</p></div>
+      </div>
+      <div class="box">
+        <h3>Was er nicht macht</h3>
+        <p>Er nennt keine Preise, außer Sie geben feste Preise vor. Er entscheidet nichts, was ein Mensch entscheiden muss, und gibt Sonderfälle als Rückrufwunsch an Sie weiter. Er sagt am Anfang ehrlich, dass er eine KI ist, und nimmt keine Gespräche auf.</p>
+      </div>
     </div>
-    <div class="stage" id="stage">
-      <div class="stage-pin">
-      <ol class="bigsteps wrap" id="steps">
-        <li class="bs"><small>Schritt 1</small><h3>Wir lernen Ihren Betrieb kennen</h3><p>Öffnungszeiten, Regeln, häufige Fragen. Ein kurzes Gespräch reicht.</p></li>
-        <li class="bs"><small>Schritt 2</small><h3>Wir richten den Assistenten ein</h3><p>Er kennt Ihre Zeiten und trägt Termine in Ihr System ein. Oder er schickt sie Ihnen per Mail.</p></li>
-        <li class="bs"><small>Schritt 3</small><h3>Er geht ran, wenn Sie es wollen</h3><p>Sofort für alles, nach 30 Sekunden oder nur außerhalb der Öffnungszeiten. Gehen Sie selbst ran, merkt keiner etwas.</p></li>
-        <li class="bs"><small>Schritt 4</small><h3>Wir bleiben dran</h3><p>Neue Zeiten, Feiertage, neue Fragen: Sie sagen Bescheid, wir ändern es. Sie haben einen festen Ansprechpartner.</p></li>
+  </section>
+
+  <section class="sec" id="ablauf">
+    <div class="wrap">
+      <h2>Was passiert, wenn Sie nicht rangehen.</h2>
+      <p class="intro">Vom Klingeln bis zur Mail in Ihrem Postfach. Sie müssen dafür nichts tun.</p>
+      <div class="flow" id="flow"><div class="fstep"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3l1.5 4-2 1.2a9 9 0 0 0 4.3 4.3L13 10.5l4 1.5v3a2 2 0 0 1-2 2A13 13 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></div><span class="t">0 Sekunden</span><h3>Ein Kunde ruft an</h3><p>Er wählt Ihre normale Nummer. Ihr Handy oder Ihr Festnetz klingelt wie immer.</p></div><div class="fstep"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><span class="t">Nach ein paar Klingelzeichen</span><h3>Sie können gerade nicht</h3><p>Sie sind im Einsatz oder es ist Feierabend. Die Rufumleitung greift.</p></div><div class="fstep"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div><span class="t">Während des Gesprächs</span><h3>Der Assistent übernimmt</h3><p>Er meldet sich mit Ihrem Firmennamen, beantwortet Fragen und nimmt das Anliegen auf.</p></div><div class="fstep"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg></div><span class="t">Kurz nach dem Auflegen</span><h3>Sie bekommen eine Mail</h3><p>Name, Nummer, Anliegen und Wunschtermin. Sie rufen zurück, wann es Ihnen passt.</p></div></div>
+    </div>
+  </section>
+
+  <section class="sec tint" id="vergleich">
+    <div class="wrap">
+      <h2>Der Unterschied im Alltag.</h2>
+      <p class="intro">Ein verpasster Anruf ist oft ein verpasster Auftrag. So sieht es mit und ohne Assistent aus.</p>
+      <div class="compare"><table><thead><tr><th scope="col"><span class="vh">Frage</span></th><th scope="col">Ohne Assistent</th><th scope="col">Mit Isar Agents</th></tr></thead><tbody><tr><th scope="row">Wer geht ran?</th><td data-l="Ohne Assistent">Die Mailbox oder niemand</td><td data-l="Mit Isar Agents">Der Assistent, freundlich und mit Ihrem Firmennamen</td></tr><tr><th scope="row">Was wissen Sie danach?</th><td data-l="Ohne Assistent">Eine Nummer in der Anrufliste, oft ohne Nachricht</td><td data-l="Mit Isar Agents">Name, Rückrufnummer, Anliegen und Wunschtermin per Mail</td></tr><tr><th scope="row">Nach Feierabend und am Wochenende</th><td data-l="Ohne Assistent">Der Anruf bleibt unbeantwortet</td><td data-l="Mit Isar Agents">Er geht genauso ran wie tagsüber</td></tr><tr><th scope="row">Fragen wie Öffnungszeiten oder Einzugsgebiet</th><td data-l="Ohne Assistent">Erst beim Rückruf</td><td data-l="Mit Isar Agents">Beantwortet er sofort, so wie Sie es festgelegt haben</td></tr><tr><th scope="row">Ihr Aufwand</th><td data-l="Ohne Assistent">Unbekannte Nummern zurückrufen und nachfragen</td><td data-l="Mit Isar Agents">Gezielt zurückrufen, Sie wissen schon, worum es geht</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="sec" id="wann">
+    <div class="wrap">
+      <h2>Sie entscheiden, wann er rangeht.</h2>
+      <p class="intro">Ihre Telefonnummer bleibt. Die Anrufe werden nur weitergeleitet. Wir zeigen Ihnen, wie Sie das einstellen.</p>
+      <div class="modes">
+        <div class="mode"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3l1.5 4-2 1.2a9 9 0 0 0 4.3 4.3L13 10.5l4 1.5v3a2 2 0 0 1-2 2A13 13 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></div><h3>Bei jedem Anruf</h3><p>Der Assistent nimmt alle Anrufe an.</p></div>
+        <div class="mode"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Wenn keiner rangeht</h3><p>Erst nach ein paar Klingelzeichen oder wenn besetzt ist. Gehen Sie selbst ran, merkt niemand etwas.</p></div>
+        <div class="mode"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15A8 8 0 1 1 9 4a7 7 0 0 0 11 11z"/></svg></div><h3>Nach Feierabend</h3><p>Nur außerhalb Ihrer Öffnungszeiten, am Abend und am Wochenende.</p></div>
+      </div>
+      <details class="divert">
+        <summary>So stellen Sie die Rufumleitung am Handy ein</summary>
+        <p>Bei den meisten Mobilfunkanbietern geht das mit einem kurzen Code, den Sie wie eine Telefonnummer wählen. Die Nummer des Assistenten bekommen Sie von uns bei der Einrichtung.</p>
+        <table>
+          <tr><th scope="row">Wenn Sie nicht rangehen</th><td><code>**61*Nummer**20#</code></td><td>nach etwa 20 Sekunden</td></tr>
+          <tr><th scope="row">Wenn besetzt ist</th><td><code>**67*Nummer#</code></td><td>während Sie telefonieren</td></tr>
+          <tr><th scope="row">Wenn das Handy aus ist</th><td><code>**62*Nummer#</code></td><td>zum Beispiel im Funkloch</td></tr>
+          <tr><th scope="row">Alles wieder ausschalten</th><td><code>##002#</code></td><td>jederzeit möglich</td></tr>
+        </table>
+        <p>Beim Festnetz und bei Telefonanlagen läuft es etwas anders. Das richten wir gemeinsam mit Ihnen ein.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="sec" id="fuer-wen">
+    <div class="wrap">
+      <h2>Für Betriebe, die oft unterwegs sind.</h2>
+      <p class="intro">Überall dort, wo das Telefon klingelt, während alle im Einsatz sind.</p>
+      <div class="photo-tiles"><div class="ptile"><img src="img/transporter.jpg" alt="Ein offener weißer Transporter" loading="lazy"><div><h3>Entrümpelung und Umzug</h3><p>Das Team räumt aus oder trägt Kartons, das Telefon liegt im Wagen.</p></div></div><div class="ptile"><img src="img/reinigung.jpg" alt="Ein Boden wird mit Handschuhen gereinigt" loading="lazy"><div><h3>Reinigung</h3><p>Im Objekt ist keine Hand frei für das Handy.</p></div></div><div class="ptile"><img src="img/handwerk.jpg" alt="Ein Handwerker arbeitet an einem Rohr in der Wand" loading="lazy"><div><h3>Handwerk</h3><p>Auf der Baustelle hört man das Telefon oft nicht.</p></div></div><div class="ptile"><img src="img/garten.jpg" alt="Ein Strauch wird mit einer Gartenschere geschnitten" loading="lazy"><div><h3>Garten- und Landschaftsbau</h3><p>Draußen im Einsatz, oft von früh bis spät.</p></div></div></div>
+      <p class="also">Auch für Hausverwaltungen: Dort kommen viele Anrufe von Mietern, oft mit den gleichen Fragen und Schadensmeldungen.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="start">
+    <div class="wrap">
+      <h2>So starten Sie.</h2>
+      <p class="intro">Sie müssen nichts installieren und nichts lernen. Das übernehmen wir.</p>
+      <ol class="steps">
+        <li><h3>Kurzes Gespräch</h3><p>Zehn Minuten am Telefon: Was wollen Ihre Anrufer meistens, wann soll der Assistent rangehen, welchen Kalender nutzen Sie?</p></li>
+        <li><h3>Wir richten alles ein</h3><p>Wir bringen dem Assistenten Ihren Betrieb bei und zeigen Ihnen die Rufumleitung.</p></li>
+        <li><h3>Einen Monat kostenlos testen</h3><p>Sie testen im echten Betrieb. Danach entscheiden Sie, ob es weitergeht.</p></li>
       </ol>
-      </div>
-    </div>
-    <div class="wrap">
     </div>
   </section>
 
-  <section id="pilot">
+  <section class="sec" id="rechner">
     <div class="wrap">
-      <div class="pilot" data-grow>
-        <span class="kicker">Pilot</span>
-        <h2>4 Wochen kostenlos testen.</h2>
-        <p>Wir starten gerade mit den ersten Betrieben in München. Wir richten alles ein, und Sie testen den Assistenten 4 Wochen im echten Betrieb. Danach entscheiden Sie. Der Test endet automatisch, weiter geht es nur, wenn Sie zustimmen.</p>
-        <p>Vorher zeigen wir Ihnen gern eine Demo, in der Sie mit Ihrem eigenen Assistenten sprechen.</p>
-        <div class="actions">
-          <a class="btn" href="#kontakt">Kostenlos testen <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+      <h2>Was kostet Sie ein verpasster Anruf?</h2>
+      <p class="intro">Schätzen Sie selbst. Die Werte unten sind nur Beispiele, tragen Sie Ihre eigenen ein.</p>
+      <div class="calc">
+        <div>
+          <label for="c1">Verpasste Anrufe pro Woche</label>
+          <div class="row"><input id="c1" type="range" min="1" max="30" step="1" value="5"><output for="c1" id="o1">5</output></div>
+          <label for="c2">Davon wäre ein Auftrag geworden</label>
+          <div class="row"><input id="c2" type="range" min="5" max="80" step="5" value="20"><output for="c2" id="o2">20 %</output></div>
+          <label for="c3">Wert eines Auftrags im Schnitt</label>
+          <div class="row"><input id="c3" type="range" min="100" max="5000" step="50" value="400"><output for="c3" id="o3">400 €</output></div>
         </div>
-        <ul class="terms">
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.500l4 4L16 6"/></svg>Einrichtung durch uns</li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.500l4 4L16 6"/></svg>Keine Mindestlaufzeit</li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.500l4 4L16 6"/></svg>Danach monatlich kündbar</li>
-        </ul>
+        <div class="result" aria-live="polite">
+          <span>Möglicher entgangener Umsatz im Monat</span>
+          <strong id="sum">1.732 €</strong>
+          <p>Der Assistent kostet <b>69 € im Monat</b>, der erste Monat ist kostenlos. <span id="breakeven"></span></p>
+        </div>
       </div>
+      <p class="calc-note">Die Rechnung läuft nur in Ihrem Browser. Es wird nichts gespeichert oder verschickt.</p>
+    </div>
+  </section>
+
+  <section class="sec tint" id="preis">
+    <div class="wrap">
+      <h2>Ein fairer Preis, ohne Vertragsfalle.</h2>
+      <div class="price">
+        <div><strong>0 €</strong><span>Einrichtung durch uns</span></div>
+        <div><strong>0 €</strong><span>im ersten Monat zum Testen</span></div>
+        <div><strong>69 € im Monat</strong><span>danach, mit 150 Gesprächsminuten inklusive</span></div>
+      </div>
+      <p class="intro">Keine Mindestlaufzeit, monatlich kündbar. Für normale Betriebe reichen 150 Minuten meistens. Brauchen Sie mehr, besprechen wir das vorher mit Ihnen.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="anders">
+    <div class="wrap narrow">
+      <h2>Kein Baukasten zum Selbermachen.</h2>
+      <p class="intro">Bei vielen Anbietern richten Sie den Assistenten selbst ein. Bei uns nicht. Sie haben einen festen Ansprechpartner aus München, kein Ticketsystem. Neue Öffnungszeiten, Urlaub oder neue Fragen sagen Sie uns einfach, und wir ändern es.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="begruessung">
+    <div class="wrap">
+      <h2>Mit Ihrem Namen am Telefon.</h2>
+      <p class="intro">Der Assistent meldet sich so, wie Ihre Kunden es von Ihnen kennen.</p>
+      <div class="greet">
+        <div>
+          <h3>So meldet er sich bei Ihnen</h3>
+          <p>Tragen Sie Ihren Firmennamen ein und lesen Sie, wie Ihre Anrufer begrüßt werden.</p>
+          <label for="gname" class="vh">Ihr Firmenname</label>
+          <input id="gname" type="text" maxlength="60" placeholder="Ihr Firmenname, z. B. Huber Umzüge" autocomplete="organization">
+        </div>
+        <div class="gout" aria-live="polite"><span class="who">Assistent</span><p id="gtext">Guten Tag, Huber Umzüge. Sie sprechen mit unserer KI-Assistenz. Wie kann ich Ihnen helfen?</p></div>
+      </div>
+      <p class="calc-note">Der Name bleibt in Ihrem Browser. Es wird nichts gespeichert oder verschickt.</p>
+    </div>
+  </section>
+
+  <section class="sec tint" id="vertrauen">
+    <div class="wrap">
+      <h2>Ehrlich gegenüber Ihren Kunden.</h2>
+      <p class="intro">Ihre Anrufer sollen sich gut aufgehoben fühlen. Darauf achten wir.</p>
+      <div class="trust"><div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Keine Tonaufnahme</h3><p>Die Gespräche werden nicht als Ton aufgezeichnet. Sie bekommen nur die schriftliche Zusammenfassung.</p></div><div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Offen als KI erkennbar</h3><p>Der Assistent sagt gleich am Anfang, dass er eine KI ist. Niemand wird getäuscht.</p></div><div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h6"/></svg></div><h3>Vertrag zur Auftragsverarbeitung</h3><p>Welche Daten gespeichert werden und wie lange, regeln wir vorab schriftlich mit Ihnen.</p></div><div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><h3>Sie bestimmen, was er sagt</h3><p>Begrüßung, Antworten und was er nicht sagen soll, legen Sie fest. Änderungen übernehmen wir.</p></div></div>
     </div>
   </section>
 
   <section class="sec" id="fragen">
-    <div class="wrap split">
-      <div class="split-head">
-        <span class="kicker" data-r>Fragen</span>
-        <h2 data-r>Häufige Fragen.</h2>
-      </div>
-      <div class="qa" data-r>
-        <details><summary><span>Merken meine Anrufer, dass sie mit einer KI sprechen?</span><i></i></summary><p>Ja, und das ist gewollt. Der Assistent sagt es gleich zu Beginn. Danach führt er ein normales Gespräch, ohne Warteschleife.</p></details>
-        <details><summary><span>Muss ich meine Telefonnummer ändern?</span><i></i></summary><p>Nein. Ihre Nummer bleibt. Sie stellen eine Rufumleitung ein: sofort, nach 30 Sekunden oder nur außerhalb der Öffnungszeiten. Wir zeigen Ihnen, wie das geht.</p></details>
-        <details><summary><span>Was passiert bei Fragen, die der Assistent nicht beantworten kann?</span><i></i></summary><p>Er sagt das ehrlich und nimmt einen Rückrufwunsch mit Name und Nummer auf. Medizinische, rechtliche oder heikle Fragen beantwortet er nie selbst, die gehen an Ihr Team.</p></details>
-        <details><summary><span>Werden die Gespräche aufgezeichnet?</span><i></i></summary><p>Nein, es gibt keine Tonaufnahme. Welche Daten gespeichert werden und wie lange, regeln wir mit Ihnen vorab in einem Vertrag zur Auftragsverarbeitung.</p></details>
-        <details><summary><span>Wie persönlich ist das?</span><i></i></summary><p>Sie haben einen festen Ansprechpartner aus München. Wir richten den Assistenten gemeinsam mit Ihnen ein und ändern ihn, wann immer Sie wollen.</p></details>
-        <details><summary><span>Was kostet das nach dem Pilot?</span><i></i></summary><p>Einen festen Monatsbetrag mit Inklusivminuten, abhängig von Ihrem Betrieb. Monatlich kündbar. Wir besprechen das vor dem Pilot, ohne Überraschungen.</p></details>
+    <div class="wrap narrow">
+      <h2>Häufige Fragen.</h2>
+      <div class="qa">
+        <details><summary>Merken meine Anrufer, dass sie mit einer KI sprechen?</summary><p>Ja, und das ist gewollt. Der Assistent sagt es gleich zu Beginn. Danach führt er ein normales Gespräch, ohne Warteschleife und ohne Tastenmenü.</p></details>
+        <details><summary>Wie hört sich das an?</summary><p>Rufen Sie unsere Demo an: 089 37040253. Oder sprechen Sie direkt im Browser mit ihr unter isaragents.de/e. Die Demo spielt einen Entrümpelungsbetrieb.</p></details>
+        <details><summary>Muss ich meine Telefonnummer ändern?</summary><p>Nein. Ihre Nummer bleibt. Sie stellen nur eine Rufumleitung ein, zum Beispiel erst nach ein paar Klingelzeichen oder nach Feierabend. Wir zeigen Ihnen, wie das bei Ihrem Telefon geht.</p></details>
+        <details><summary>Was passiert bei Fragen, die der Assistent nicht beantworten kann?</summary><p>Er sagt das ehrlich und nimmt einen Rückrufwunsch mit Name und Nummer auf. Sie bekommen alles per Mail.</p></details>
+        <details><summary>Nennt der Assistent Preise?</summary><p>Nein, außer Sie geben feste Preise vor. Sonst verweist er zum Beispiel auf die Besichtigung oder auf Ihren Rückruf.</p></details>
+        <details><summary>Werden die Gespräche aufgezeichnet?</summary><p>Nein, es gibt keine Tonaufnahme. Welche Daten gespeichert werden und wie lange, regeln wir vorab mit Ihnen in einem Vertrag zur Auftragsverarbeitung.</p></details>
+        <details><summary>Was kostet das?</summary><p>Die Einrichtung und der erste Monat sind kostenlos. Danach 69 € im Monat mit 150 Gesprächsminuten inklusive. Keine Mindestlaufzeit, monatlich kündbar.</p></details>
+        <details><summary>Kann er auch Termine in meinen Kalender eintragen?</summary><p>Er schlägt Termine vor und nimmt Terminwünsche auf. Ob wir Ihren Kalender oder Ihr Buchungssystem direkt anbinden können, prüfen wir vorher mit Ihnen.</p></details>
       </div>
     </div>
   </section>
 
-  <section id="kontakt" style="padding-bottom:96px">
-    <div class="wrap">
-      <div class="contact" data-grow>
-        <h2>Testen Sie es 4 Wochen kostenlos.</h2>
-        <p><span data-demo>Rufen Sie unseren Assistenten an oder schreiben Sie uns kurz,</span><span data-nodemo>Schreiben Sie uns kurz,</span> wie Ihr Betrieb heißt und wann wir Sie erreichen. Wir melden uns innerhalb von einem Werktag.</p>
-        <div class="person">
-          <span class="avatar" aria-hidden="true">JB</span>
-          <span><strong>Julius Bartels</strong>Ihr Ansprechpartner in München</span>
-        </div>
-        <div class="actions">
-          <a class="btn" href="mailto:juliusbartels@isaragents.de?subject=Anfrage%20Isar%20Agents">E-Mail schreiben <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-          <a class="btn quiet" data-demo href="tel:DEMO-NUMMER"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3l1.500 4-2 1.200a9 9 0 0 0 4.300 4.300L13 10.500l4 1.500v3a2 2 0 0 1-2 2A13 13 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg> Assistent anrufen</a>
-        </div>
-        <p class="who"><a href="mailto:juliusbartels@isaragents.de?subject=Anfrage%20Isar%20Agents">juliusbartels@isaragents.de</a><span data-demo><br>Demo-Nummer: <a href="tel:DEMO-NUMMER">089 [Demo-Nummer]</a></span></p>
+  <section class="sec contact dark" id="kontakt">
+    <div class="wrap narrow">
+      <h2>Einen Monat kostenlos testen.</h2>
+      <p>Schreiben Sie uns kurz, wie Ihr Betrieb heißt und wann wir Sie erreichen. Wir melden uns innerhalb von einem Werktag und klären alles in zehn Minuten.</p>
+      <div class="person">
+        <span class="avatar" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#0070C9"/><g transform="translate(18.13 19.91) scale(2.55)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="#fff" stroke-width=".6"/><path d="M15.05 5A5 5 0 0 1 19 8.95" stroke-width="2.3"/><path d="M15.05 1A9 9 0 0 1 23 8.94" stroke-width="2.3"/></g></svg></span>
+        <span><strong>Julius Bartels</strong>Ihr Ansprechpartner in München</span>
       </div>
+      <div class="actions">
+        <a class="btn" href="mailto:juliusbartels@isaragents.de?subject=Anfrage%20Isar%20Agents">E-Mail schreiben</a>
+        <a class="btn line" href="tel:+498937040253">Erst mal die Demo anrufen</a>
+      </div>
+      <p><a href="mailto:juliusbartels@isaragents.de?subject=Anfrage%20Isar%20Agents">juliusbartels@isaragents.de</a></p>
     </div>
   </section>
 
@@ -526,6 +753,7 @@
   </section>
 </main>
 
+<div class="mbar" id="mbar"><a class="btn" href="tel:+498937040253">Demo anrufen</a><a class="btn line" href="#kontakt">Gratis testen</a></div>
 <footer>
   <div class="wrap">
     <span>© 2026 Isar Agents, München</span>
@@ -535,97 +763,102 @@
 
 <script>
 (function () {
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var wide = matchMedia('(min-width: 980px)');
-  var $ = function (s) { return document.querySelector(s); };
-  var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
-
-  /* Einblenden beim Scrollen */
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
-  document.querySelectorAll('[data-r]').forEach(function (el) { io.observe(el); });
-
-  /* Wörter einzeln ansprechbar machen */
-  function split(node, out) {
-    Array.prototype.slice.call(node.childNodes).forEach(function (n) {
-      if (n.nodeType === 3) {
-        var f = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(function (t) {
-          if (!t.trim()) { f.appendChild(document.createTextNode(t)); return; }
-          var s = document.createElement('span'); s.className = 'w'; s.textContent = t; f.appendChild(s); out.push(s);
-        });
-        node.replaceChild(f, n);
-      } else split(n, out);
+  var a = document.getElementById('c1'), b = document.getElementById('c2'), c = document.getElementById('c3');
+  if (!a) return;
+  var f = new Intl.NumberFormat('de-DE');
+  function upd() {
+    var n = +a.value, q = +b.value, w = +c.value;
+    document.getElementById('o1').textContent = n;
+    document.getElementById('o2').textContent = q + ' %';
+    document.getElementById('o3').textContent = f.format(w) + ' €';
+    var auftraege = n * 52 / 12 * q / 100;
+    var sum = Math.round(auftraege * w);
+    document.getElementById('sum').textContent = f.format(sum) + ' €';
+    var be = document.getElementById('breakeven');
+    be.textContent = w >= 69 ? 'Schon ein einziger zusätzlicher Auftrag im Monat deckt die Kosten.' : '';
+  }
+  [a, b, c].forEach(function (el) { el.addEventListener('input', upd); });
+  upd();
+})();
+</script>
+<script>
+(function () {
+  /* Hörprobe: braucht nur die Datei audio/demo-anruf.mp3 */
+  var pl = document.getElementById('player'), au = document.getElementById('demo-audio');
+  if (pl && au) {
+    var btn = pl.querySelector('.play'), bars = pl.querySelectorAll('.bars i');
+    var lines = document.querySelectorAll('#hoeren .talk[data-case="e"] .call li');
+    var cur = document.getElementById('pcur'), dur = document.getElementById('pdur');
+    function fmt(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+    var marks = [];
+    function timing() {
+      /* Jede Zeile kann data-t (Sekunden) haben. Sonst wird nach Textlänge verteilt. */
+      var d = au.duration || 0, total = 0, acc = 0;
+      lines.forEach(function (li) { total += li.textContent.length; });
+      marks = [].map.call(lines, function (li) {
+        var t = li.dataset.t ? +li.dataset.t : acc / total * d;
+        acc += li.textContent.length; return t;
+      });
+    }
+    function fail() { pl.classList.add('noaudio'); }
+    au.addEventListener('error', fail);
+    au.addEventListener('loadedmetadata', function () { pl.classList.remove('noaudio'); dur.textContent = fmt(au.duration); timing(); });
+    btn.addEventListener('click', function () { if (au.paused) { au.play().catch(fail); } else { au.pause(); } });
+    au.addEventListener('play', function () { pl.classList.add('playing'); btn.setAttribute('aria-label', 'Hörprobe anhalten'); });
+    au.addEventListener('pause', function () { pl.classList.remove('playing'); btn.setAttribute('aria-label', 'Hörprobe abspielen'); });
+    au.addEventListener('timeupdate', function () {
+      var f = au.duration ? au.currentTime / au.duration : 0, n = Math.round(f * bars.length);
+      bars.forEach(function (b, i) { b.classList.toggle('on', i < n); });
+      cur.textContent = fmt(au.currentTime);
+      var k = -1; marks.forEach(function (m, i) { if (au.currentTime >= m) k = i; });
+      lines.forEach(function (li, i) { li.classList.toggle('now', i === k && !au.paused); });
     });
-    return out;
+    au.addEventListener('ended', function () { lines.forEach(function (li) { li.classList.remove('now'); }); });
+    pl.querySelector('.bars').addEventListener('click', function (e) {
+      if (!au.duration) return; var r = this.getBoundingClientRect();
+      au.currentTime = (e.clientX - r.left) / r.width * au.duration; if (au.paused) au.play().catch(fail);
+    });
+    lines.forEach(function (li, i) { li.addEventListener('click', function () { if (au.duration && marks.length) { au.currentTime = marks[i] + .05; au.play().catch(fail); } }); });
   }
 
-  var top = $('#topbar'), copy = $('#heroCopy');
-  var story = $('#story'), words = split(story, []);
-  var lists = Array.prototype.slice.call(document.querySelectorAll('.steps'));
-  var grow = document.querySelectorAll('[data-grow]');
-  var stage = $('#stage'), track = $('#steps'), bss = Array.prototype.slice.call(track.querySelectorAll('.bs'));
-  if (reduce) document.documentElement.classList.add('no-pin');
-
-  function onScroll() {
-    var y = scrollY, vh = innerHeight;
-    top.classList.toggle('stuck', y > 16);
-    if (reduce) { lists.forEach(function (l) { l.style.setProperty('--p', 1); l.querySelectorAll('.step').forEach(function (el) { el.classList.add('on'); }); }); return; }
-
-    /* Kopfbereich: Text gleitet langsamer weg, das Gespräch kommt entgegen */
-    if (wide.matches) {
-      var h = clamp(y / 620);
-      var o = 1 - clamp((y - 70) / 280);
-      copy.style.transform = 'translate3d(0,' + (y * .16).toFixed(1) + 'px,0) scale(' + (1 - h * .05).toFixed(4) + ')';
-      copy.style.opacity = o.toFixed(3);
-      copy.style.pointerEvents = o < .2 ? 'none' : '';
-    } else { copy.style.transform = ''; copy.style.opacity = ''; copy.style.pointerEvents = ''; }
-
-    /* Großer Satz füllt sich */
-    var r = story.getBoundingClientRect();
-    var p = clamp((vh * .88 - r.top) / (r.height + vh * .42)) * (words.length + 3);
-    for (var i = 0; i < words.length; i++) words[i].style.opacity = Math.max(.14, Math.min(1, p - i));
-
-    /* Abläufe: Linie läuft mit, Schritte erscheinen nacheinander */
-    lists.forEach(function (l) {
-      var s = l.getBoundingClientRect(), els = l.querySelectorAll('.step');
-      var sp = clamp((vh * .7 - s.top) / s.height);
-      l.style.setProperty('--p', sp.toFixed(3));
-      els.forEach(function (el, i) { el.classList.toggle('on', sp * els.length > i + .05); });
-    });
-
-    /* Ablauf: ein Schritt groß in der Mitte, die vorigen werden blasser und rutschen nach oben */
-    var st = stage.getBoundingClientRect();
-    var run = st.height - vh;
-    var q = clamp(-st.top / run) * (bss.length - 1);
-    var a = Math.floor(q), b = Math.min(a + 1, bss.length - 1), f = q - a;
-    var ca = bss[a].offsetTop + bss[a].offsetHeight / 2, cb = bss[b].offsetTop + bss[b].offsetHeight / 2;
-    var c = ca + (cb - ca) * f;
-    track.style.transform = 'translate3d(0,' + (vh / 2 - c).toFixed(1) + 'px,0)';
-    bss.forEach(function (el, i) {
-      var d = i - q, ad = Math.abs(d);
-      var o = d < 0 ? Math.max(.14, 1 - ad * .8) : Math.max(0, 1 - ad * 1.15);
-      el.style.opacity = o.toFixed(3);
-      el.style.transform = 'scale(' + (1 - Math.min(ad, 1) * .08).toFixed(4) + ')';
-    });
-
-    /* Blöcke wachsen beim Hereinscrollen */
-    grow.forEach(function (el) {
-      var b = el.getBoundingClientRect(), g = clamp((vh - b.top) / (vh * .55));
-      el.style.transform = 'scale(' + (.93 + .07 * g).toFixed(4) + ')';
-      el.style.opacity = (.35 + .65 * g).toFixed(3);
-    });
+  /* Ablauf: Schritte nacheinander hervorheben */
+  var st = document.querySelectorAll('#flow .fstep'), si = 0;
+  if (st.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(function () { st.forEach(function (x, i) { x.classList.toggle('active', i === si); }); si = (si + 1) % st.length; }, 1800);
   }
-  var tick = false;
-  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; onScroll(); }); } }, { passive: true });
-  addEventListener('resize', onScroll);
-  onScroll();
 
-  /* Immer nur eine Frage offen */
-  var qs = document.querySelectorAll('.qa details');
-  qs.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) qs.forEach(function (o) { if (o !== d) o.open = false; }); }); });
+  /* Sanftes Einblenden beim Scrollen */
+  if ('IntersectionObserver' in window) {
+    var els = document.querySelectorAll('.sec h2, .sec .intro, .grid, .modes, .photo-tiles, .flow, .compare, .trust, .calc, .price, .steps, .talk, .player, .story-grid, .qa');
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+  }
 
+  /* Handy-Leiste erst nach dem Kopfbereich zeigen */
+  var mb = document.getElementById('mbar'), hero = document.querySelector('.hero');
+  if (mb && hero) {
+    function chk() { mb.classList.toggle('show', hero.getBoundingClientRect().bottom < 0); }
+    addEventListener('scroll', chk, { passive: true }); chk();
+  }
+})();
+</script>
+
+<script>
+(function () {
+  var tabs = document.querySelectorAll('.cases button'), pl = document.getElementById('player'), au = document.getElementById('demo-audio');
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var c = b.dataset.case;
+      tabs.forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      document.querySelectorAll('#hoeren .talk').forEach(function (t) { t.hidden = t.dataset.case !== c; t.classList.add('in'); });
+      if (pl) { pl.hidden = c !== 'e'; if (au && c !== 'e') au.pause(); }
+    });
+  });
+  var gi = document.getElementById('gname'), gt = document.getElementById('gtext');
+  if (gi && gt) gi.addEventListener('input', function () {
+    var n = gi.value.trim() || 'Huber Umzüge';
+    gt.textContent = 'Guten Tag, ' + n + '. Sie sprechen mit unserer KI-Assistenz. Wie kann ich Ihnen helfen?';
+  });
 })();
 </script>
 </body>
