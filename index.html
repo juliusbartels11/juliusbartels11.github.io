@@ -450,19 +450,19 @@
     <div class="wrap">
       <h2>So läuft ein Anruf ab.</h2>
       <p class="intro">Ein Beispiel aus unserer Demo. Der Betrieb ist ausgedacht, das Gespräch läuft so oder ähnlich. Drücken Sie auf Abspielen, der Text läuft mit.</p>
-      <div class="cases" role="tablist" aria-label="Beispiele nach Branche"><button type="button" role="tab" aria-selected="true" data-case="e">Entrümpelung</button><button type="button" role="tab" aria-selected="false" data-case="h">Handwerk</button><button type="button" role="tab" aria-selected="false" data-case="r">Reinigung</button><button type="button" role="tab" aria-selected="false" data-case="v">Hausverwaltung</button></div>
+      <div class="cases" role="tablist" aria-label="Beispiele nach Branche"><button type="button" role="tab" aria-selected="true" data-case="v">Hausverwaltung</button><button type="button" role="tab" aria-selected="false" data-case="e">Entrümpelung</button><button type="button" role="tab" aria-selected="false" data-case="h">Handwerk</button><button type="button" role="tab" aria-selected="false" data-case="r">Reinigung</button></div>
       <div class="player" id="player">
         <button class="play" type="button" aria-label="Hörprobe abspielen"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
         <div>
-          <div class="ptitle">Hörprobe: Anruf bei Muster Entrümpelung</div>
-          <div class="psub">Ein echter Anruf bei unserer Demo, ungeschnitten.</div>
+          <div class="ptitle">Hörprobe: Anruf bei Muster Hausverwaltung</div>
+          <div class="psub">Ein Testanruf bei unserer Demo. Den Mieter spricht unser Team.</div>
           <div class="bars" aria-hidden="true"><i style="height:8px"></i><i style="height:23px"></i><i style="height:33px"></i><i style="height:34px"></i><i style="height:26px"></i><i style="height:15px"></i><i style="height:10px"></i><i style="height:15px"></i><i style="height:13px"></i><i style="height:9px"></i><i style="height:10px"></i><i style="height:10px"></i><i style="height:12px"></i><i style="height:21px"></i><i style="height:29px"></i><i style="height:30px"></i><i style="height:24px"></i><i style="height:10px"></i><i style="height:21px"></i><i style="height:33px"></i><i style="height:37px"></i><i style="height:31px"></i><i style="height:19px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:20px"></i><i style="height:16px"></i><i style="height:10px"></i><i style="height:8px"></i><i style="height:9px"></i><i style="height:16px"></i><i style="height:23px"></i><i style="height:26px"></i><i style="height:23px"></i><i style="height:11px"></i><i style="height:19px"></i><i style="height:32px"></i><i style="height:37px"></i><i style="height:34px"></i><i style="height:22px"></i><i style="height:8px"></i><i style="height:20px"></i><i style="height:25px"></i><i style="height:23px"></i><i style="height:16px"></i><i style="height:10px"></i><i style="height:8px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:21px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:16px"></i><i style="height:29px"></i><i style="height:36px"></i><i style="height:35px"></i><i style="height:25px"></i><i style="height:9px"></i><i style="height:20px"></i><i style="height:29px"></i><i style="height:29px"></i><i style="height:22px"></i><i style="height:13px"></i><i style="height:8px"></i></div>
           <div class="ptime"><span id="pcur">0:00</span> von <span id="pdur">0:00</span></div>
         </div>
         <p class="wait">Die Hörprobe folgt in Kürze. Bis dahin hören Sie den Assistenten am besten live: <a href="tel:+498937040253">089 37040253</a> anrufen oder <a href="/e/">im Browser sprechen</a>.</p>
-        <audio id="demo-audio" preload="metadata" src="audio/demo-anruf.mp3"></audio>
+        <audio id="demo-audio" preload="metadata" src="audio/demo-anruf.m4a"></audio>
       </div>
-      <div class="talk" data-case="e">
+      <div class="talk" data-case="e" hidden>
         <div class="call">
           <div class="call-head"><strong>Anruf bei Muster Entrümpelung</strong>, Dienstag 14:32 Uhr, das Team ist im Einsatz</div>
           <ol>
@@ -519,18 +519,18 @@
           <p class="small-note">Ein ausgedachtes Beispiel. So oder ähnlich kann es bei Ihnen klingen, was der Assistent sagt, legen Sie fest.</p>
         </div>
       </div>
-      <div class="talk" data-case="v" hidden>
+      <div class="talk" data-case="v">
         <div class="call">
-          <div class="call-head"><strong>Anruf bei Muster Hausverwaltung</strong>, Samstag 10:05 Uhr, Büro geschlossen</div>
-          <ol><li class="bot"><span class="who">Assistent</span><p>Guten Tag, Muster Hausverwaltung. Sie sprechen mit unserer KI-Assistenz. Wie kann ich Ihnen helfen?</p></li><li><span class="who">Anrufer</span><p>Bei uns im Haus ist die Haustür kaputt, sie schließt nicht mehr richtig.</p></li><li class="bot"><span class="who">Assistent</span><p>Danke für den Hinweis. Um welche Adresse geht es, und in welcher Wohnung wohnen Sie?</p></li><li><span class="who">Anrufer</span><p>Leopoldstraße, zweiter Stock links.</p></li><li class="bot"><span class="who">Assistent</span><p>Ich habe alles notiert. Die Verwaltung bekommt Ihre Meldung sofort und kümmert sich am Montag darum. Unter welcher Nummer erreichen wir Sie bei Rückfragen?</p></li></ol>
+          <div class="call-head"><strong>Anruf bei Muster Hausverwaltung</strong>, Testanruf bei unserer Demo</div>
+          <ol><li class="bot" data-t="0"><span class="who">Assistent</span><p>Guten Tag, hier ist Alice, die KI-Assistentin der Muster Hausverwaltung. Wie kann ich Ihnen helfen?</p></li><li data-t="6.6"><span class="who">Anrufer</span><p>Hallo, ja, bei mir wird im Bad der Heizkörper seit gestern nicht mehr warm.</p></li><li class="bot" data-t="11.6"><span class="who">Assistent</span><p>Okay. Ist es nur im Bad, oder ist die Heizung in der ganzen Wohnung kalt?</p></li><li data-t="16.6"><span class="who">Anrufer</span><p>Nein, nur im Bad. Der Rest geht.</p></li><li class="bot" data-t="19.6"><span class="who">Assistent</span><p>Verstehe. Wie ist Ihr Name und Ihre Mieternummer?</p></li><li data-t="24.1"><span class="who">Anrufer</span><p>Thomas Weber. Meine Mieternummer habe ich aber leider gerade nicht da.</p></li><li class="bot" data-t="28.6"><span class="who">Assistent</span><p>Kein Problem. Wie ist Ihre Adresse und in welchem Stock wohnen Sie?</p></li><li data-t="34.1"><span class="who">Anrufer</span><p>Agnes-Bernauer-Straße 12, 2. Stock.</p></li><li class="bot" data-t="38.1"><span class="who">Assistent</span><p>Danke. Erreichen wir Sie unter der Nummer, von der Sie anrufen?</p></li><li data-t="42.6"><span class="who">Anrufer</span><p>Ja, genau, die passt.</p></li><li class="bot" data-t="44.6"><span class="who">Assistent</span><p>Also: Herr Weber, Agnes-Bernauer-Straße zwölf, zweiter Stock, im Bad geht seit gestern die Heizung nicht. Stimmt das?</p></li><li data-t="52.6"><span class="who">Anrufer</span><p>Ja, genau. Danke.</p></li><li class="bot" data-t="54.6"><span class="who">Assistent</span><p>Danke, Ihr Anliegen wird an die Hausverwaltung weitergegeben. Sie meldet sich bei Ihnen. Auf Wiederhören.</p></li></ol>
         </div>
         <div>
           <div class="mail">
             <span class="label">Kurz danach in Ihrem Postfach</span>
-            <h3>Schadensmeldung: Haustür schließt nicht</h3>
-            <dl><dt>Anrufer</dt><dd>Mieterin, 2. OG links</dd><dt>Rückruf</dt><dd>0176 …</dd><dt>Objekt</dt><dd>Leopoldstraße</dd><dt>Anliegen</dt><dd>Haustür schließt nicht mehr richtig</dd><dt>Hinweis</dt><dd>Bearbeitung am Montag zugesagt</dd></dl>
+            <h3>Schadensmeldung: Heizung im Bad kalt</h3>
+            <dl><dt>Anrufer</dt><dd>Herr Thomas Weber</dd><dt>Rückruf</dt><dd>Nummer des Anrufers</dd><dt>Objekt</dt><dd>Agnes-Bernauer-Straße 12, 2. Stock</dd><dt>Anliegen</dt><dd>Heizung im Bad seit gestern kalt, Rest der Wohnung geht</dd><dt>Hinweis</dt><dd>Mieternummer lag nicht vor</dd></dl>
           </div>
-          <p class="small-note">Ein ausgedachtes Beispiel. So oder ähnlich kann es bei Ihnen klingen, was der Assistent sagt, legen Sie fest.</p>
+          <p class="small-note">Probieren Sie unseren Demo-Assistenten selbst aus: <a href="tel:+498937040253">089 37040253</a> anrufen oder <a href="/e/">im Browser sprechen</a>.</p>
         </div>
       </div>
     </div>
@@ -784,11 +784,11 @@
 </script>
 <script>
 (function () {
-  /* Hörprobe: braucht nur die Datei audio/demo-anruf.mp3 */
+  /* Hörprobe: Datei audio/demo-anruf.m4a, Text im Beispiel Hausverwaltung (data-t = Sekunde) */
   var pl = document.getElementById('player'), au = document.getElementById('demo-audio');
   if (pl && au) {
     var btn = pl.querySelector('.play'), bars = pl.querySelectorAll('.bars i');
-    var lines = document.querySelectorAll('#hoeren .talk[data-case="e"] .call li');
+    var lines = document.querySelectorAll('#hoeren .talk[data-case="v"] .call li');
     var cur = document.getElementById('pcur'), dur = document.getElementById('pdur');
     function fmt(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
     var marks = [];
@@ -852,7 +852,7 @@
       var c = b.dataset.case;
       tabs.forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
       document.querySelectorAll('#hoeren .talk').forEach(function (t) { t.hidden = t.dataset.case !== c; t.classList.add('in'); });
-      if (pl) { pl.hidden = c !== 'e'; if (au && c !== 'e') au.pause(); }
+      if (pl) { pl.hidden = c !== 'v'; if (au && c !== 'v') au.pause(); }
     });
   });
   var gi = document.getElementById('gname'), gt = document.getElementById('gtext');
