@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Testanruf · Isar Agents</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230099FF'/%3E%3Cpath d='M6 20c4-6 8 6 12 0s6-4 8-2' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #FDFDFE; --surface: #FFFFFF; --soft: #EEF6FD; --ink: #08233C; --muted: #56687A;
+    --line: #E2E9EF; --sky: #0099FF; --sky-deep: #0086EA; --red: #EC3209;
+    --shadow: 0 1px 2px rgba(8,35,60,.04), 0 24px 60px -24px rgba(8,35,60,.28);
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #05131F; --surface: #0C2235; --soft: #0A2033; --ink: #F1F6FA; --muted: #9DB0C2; --line: #183046;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 24px 60px -24px rgba(0,0,0,.7); }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 22px; }
+  main { min-height: 100vh; min-height: 100dvh; display: grid; align-content: center; padding: 24px 0; text-align: center; }
+  .card { margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); padding: 36px 24px 28px; max-width: 520px; }
+  .stage { position: relative; height: 170px; margin: -12px -24px 0; display: grid; place-items: center; overflow: hidden; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .call { position: relative; z-index: 1; width: 124px; height: 124px; }
+  .ring { position: absolute; inset: 0; border-radius: 50%; background: var(--sky); opacity: .18; transform: scale(1); transition: transform .12s linear; }
+  .btn { position: relative; width: 124px; height: 124px; border-radius: 50%; border: 0; cursor: pointer; background: var(--sky); color: #fff;
+    display: grid; place-items: center; box-shadow: 0 12px 30px -10px rgba(0,153,255,.7); transition: background .2s, transform .15s; }
+  .btn:hover { background: var(--sky-deep); } .btn:active { transform: scale(.97); }
+  .btn svg { width: 46px; height: 46px; }
+  .btn.live { background: var(--red); box-shadow: 0 12px 30px -10px rgba(236,50,9,.6); }
+  .btn.live svg { transform: rotate(135deg); }
+  .btn[disabled] { opacity: .7; cursor: wait; }
+  .status { margin-top: 18px; font-size: 17px; font-weight: 600; min-height: 24px; }
+  .hint { margin-top: 6px; font-size: 14px; color: var(--muted); }
+  .note { margin-top: 28px; font-size: 12.5px; line-height: 1.5; color: var(--muted); max-width: 520px; margin-left: auto; margin-right: auto; }
+  @media (prefers-reduced-motion: reduce) { .ring { transition: none; } }
+</style>
+</head>
+<body>
+
+<main>
+  <div class="wrap">
+
+    <div class="card">
+      <div class="stage">
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div class="call">
+        <div class="ring" id="ring"></div>
+        <button class="btn" id="btn" type="button" aria-label="Anruf starten">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+        </button>
+      </div>
+      </div>
+      <div class="status" id="status">Jetzt anrufen</div>
+      <div class="hint" id="hint">Ein Klick genügt. Ihr Browser fragt einmal nach dem Mikrofon.</div>
+    </div>
+
+    <p class="note">Nur zum Testen, bitte keine echten Fälle nennen. Läuft über Vapi (USA), eine Zusammenfassung geht per Mail an Isar Agents. <a href="/#datenschutz">Datenschutz</a> · <a href="/#impressum">Impressum</a></p>
+  </div>
+</main>
+
+<script type="module">
+  // Öffentlicher Vapi-Schlüssel (nur für Browser-Anrufe gedacht) und der Demo-Assistent.
+  const PUBLIC_KEY = '42ca1090-4108-4a54-adc9-e5fd1247fd14'; // gilt nur auf isaragents.de und nur für freigegebene Assistenten
+  const ASSISTANT_ID = 'c0ac9988-83fb-4b1f-b752-7b032af2d06a';
+
+  const btn = document.getElementById('btn');
+  const ring = document.getElementById('ring');
+  const status = document.getElementById('status');
+  const hint = document.getElementById('hint');
+  let vapi = null, live = false;
+
+  /* Schallwellen */
+  const cv = document.getElementById('wave'), cx = cv.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, Hh = 0, level = 0.06, target = 0.06, vol = 0, phase = 0, mode = 'idle';
+  function size() { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; W = r.width; Hh = r.height; cv.width = W * d; cv.height = Hh * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+  addEventListener('resize', size); size();
+  const waves = [
+    { a: 1.00, f: 1.6, s: 1.0, w: 2.6, o: .85 },
+    { a: .70, f: 2.3, s: -1.3, w: 2.0, o: .45 },
+    { a: .45, f: 3.1, s: 1.7, w: 1.6, o: .30 }
+  ];
+  function frame() {
+    if (mode === 'connecting') target = .22 + Math.sin(phase * 2) * .08;
+    else if (mode === 'speaking') target = .3 + Math.min(vol * 4, 1) * .7;
+    else if (mode === 'listening') target = .12;
+    else target = .06;
+    level += (target - level) * .12;
+    phase += .045 + level * .06;
+    cx.clearRect(0, 0, W, Hh);
+    const mid = Hh / 2, sky = getComputedStyle(document.documentElement).getPropertyValue('--sky').trim() || '#0099FF';
+    for (const v of waves) {
+      cx.beginPath();
+      for (let x = 0; x <= W; x += 3) {
+        const t = x / W, env = Math.pow(Math.sin(Math.PI * t), 2) * (.35 + .65 * Math.pow(Math.sin(Math.PI * 2 * t), 2));
+        const y = mid + Math.sin(t * Math.PI * 2 * v.f + phase * v.s) * env * level * v.a * (Hh * .46);
+        x ? cx.lineTo(x, y) : cx.moveTo(x, y);
+      }
+      cx.strokeStyle = sky; cx.globalAlpha = v.o; cx.lineWidth = v.w; cx.lineCap = 'round'; cx.stroke();
+    }
+    cx.globalAlpha = 1;
+    if (!still) requestAnimationFrame(frame);
+  }
+  frame();
+
+  const set = (s, h) => { status.textContent = s; if (h !== undefined) hint.textContent = h; };
+
+  function reset(msg) {
+    live = false; btn.disabled = false; btn.classList.remove('live');
+    btn.setAttribute('aria-label', 'Anruf starten'); ring.style.transform = 'scale(1)'; mode = 'idle'; vol = 0;
+    set(msg || 'Nochmal anrufen', 'Ein Klick genügt.');
+  }
+
+  function goLive() {
+    if (live) return;
+    live = true; btn.disabled = false; btn.classList.add('live'); btn.setAttribute('aria-label', 'Auflegen');
+    mode = 'listening'; set('Verbunden', 'Sprechen Sie einfach los. Zum Beenden auf den roten Knopf.');
+  }
+
+  async function load() {
+    if (vapi) return vapi;
+    const mod = await import('/e/vapi/web.mjs');
+    const Vapi = mod.default?.default || mod.default;
+    vapi = new Vapi(PUBLIC_KEY);
+    vapi.on('call-start', goLive);
+    vapi.on('call-end', () => reset('Gespräch beendet'));
+    vapi.on('speech-start', () => { if (live) { mode = 'speaking'; set('Assistenz spricht …'); } });
+    vapi.on('speech-end', () => { if (live) { mode = 'listening'; vol = 0; set('Sie sind dran'); } });
+    vapi.on('volume-level', v => { vol = v; ring.style.transform = 'scale(' + (1 + Math.min(v, 1) * 0.3) + ')'; });
+    vapi.on('error', e => { console.error(e); reset('Das hat nicht geklappt'); hint.textContent = 'Bitte Mikrofon erlauben und noch einmal versuchen.'; });
+    return vapi;
+  }
+
+  btn.addEventListener('click', async () => {
+    if (live) { vapi.stop(); reset('Gespräch beendet'); return; }
+    btn.disabled = true; mode = 'connecting'; set('Verbinde …', 'Bitte Mikrofon erlauben, falls der Browser fragt.');
+    try { const v = await load(); const call = await v.start(ASSISTANT_ID); if (!call) throw new Error('Kein Anruf'); goLive(); }
+    catch (e) { console.error(e); reset('Das hat nicht geklappt'); hint.textContent = 'Bitte Mikrofon erlauben und noch einmal versuchen.'; }
+  });
+</script>
+</body>
+</html>
